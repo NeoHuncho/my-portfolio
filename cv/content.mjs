@@ -8,7 +8,7 @@ export const content = {
     title: 'William Guinaudie · CV',
     role: 'Forward Deployed Engineer · Full-stack · AI agents',
     tagline:
-      'Full-stack engineer, five years building products at start-ups and an agency, from the interface to deployment (TypeScript, React, Node, PostgreSQL, Python). Since October 2026 I have built and run Shorts Studio, a system of AI agents that makes and publishes short videos. Its channels reached 40 million views in 30 days on TikTok and YouTube.',
+      'Full-stack engineer, five years shipping products at start-ups and an agency (TypeScript, React, Node, PostgreSQL, Python). Now building self-improving, multi-model AI agent systems with evals and cost-aware routing: Shorts Studio hit 40M views in 30 days.',
     // The plain one-page version for application portals (cv/portal.mjs).
     portal: {
       file: 'CV_EN_William_Guinaudie_ATS',
@@ -85,24 +85,24 @@ export const content = {
       length: 'Current',
       city: 'Lausanne, CH',
       sector: 'Short-form video',
-      role: 'Own project',
+      role: 'Founder & AI engineer',
       company: 'Shorts Studio',
       summary:
-        'A system of AI agents that makes and publishes short videos: ideas, scripts, voice, 3D scenes, edit, render, review and upload. I built it and run it, and its YouTube channel is monetised.',
+        'AI agents that make and publish short videos end to end: research, script, voice, 3D, edit, render, review and upload. Its YouTube channel is monetised.',
       stats: [
         ['40M', 'views in 30 days on TikTok and YouTube'],
-        ['3', 'agent harnesses: Claude Code, Codex, Gemini'],
+        ['3', 'AI providers orchestrated: Anthropic, OpenAI, Google'],
       ],
       built: [
-        'A control room that runs the pipeline as agent jobs on a board, from the idea slate to the published video, each step with its own model and reasoning effort.',
-        '<b>Cost forecasting:</b> each job is priced before it starts, from past runs of the same step, model and effort. Work that would go over the usage limits waits in a queue, and a resumed job is priced by whether its prompt cache is still warm.',
-        '<b>Usage tracking:</b> context size and cost of every agent session, across Claude Code, Codex and Gemini.',
-        '<b>Evals on every render:</b> script, timing, frames, flicker, safe zones and music, plus a visual review by a second model. My notes and rejections become rules for the next slate.',
+        '<b>Multi-model orchestration:</b> each step runs on the model and reasoning effort that does it best for its cost, across Claude, GPT and Gemini, picked from public benchmarks and my own.',
+        '<b>Cost control:</b> estimates before every job, cost logs per step and per video, output forecasts, and routing that moves work between providers to get the most from each subscription.',
+        '<b>Evals and cross-review:</b> automated checks on every render, and models from different providers review each other’s work. My notes and rejections become rules for the next run.',
+        '<b>Runs on its own:</b> scheduled publishing to TikTok and YouTube, cleanup and backups.',
       ],
       brief: [
-        'Built a control room that runs agent jobs from idea to published video: scripts, voice, 3D scenes, edit, render, review.',
-        'Each job is priced before it starts from past runs of its step, model and effort; work over the usage limits waits in a queue.',
-        'Evals on every render (script, timing, frames, flicker, safe zones, music) and a visual review by a second model.',
+        'Multi-model orchestration: the best model and reasoning effort per step, from public and in-house benchmarks.',
+        'Cost control: estimates per job, cost logs per video, routing across providers to max out each subscription.',
+        'Evals on every render, cross-review between models, feedback turned into rules; scheduled publishing and backups.',
       ],
       stack: [
         'Python',
@@ -325,7 +325,7 @@ export const content = {
     title: 'William Guinaudie · CV',
     role: 'Forward Deployed Engineer · Full-stack · Agents IA',
     tagline:
-      'Développeur full-stack, cinq ans en start-up et en agence, de l’interface au déploiement (TypeScript, React, Node, PostgreSQL, Python). Depuis octobre 2026, je développe et j’exploite Shorts Studio, un système d’agents IA qui produit et publie des vidéos courtes. Ses chaînes ont atteint 40 millions de vues en 30 jours.',
+      'Développeur full-stack, cinq ans à livrer des produits en start-up et en agence (TypeScript, React, Node, PostgreSQL, Python). Je construis des systèmes d’agents IA multi-modèles et auto-améliorants, avec evals et routage selon le coût. Le mien, Shorts Studio, a fait 40 M de vues en 30 jours.',
     portal: {
       file: 'CV_FR_William_Guinaudie_ATS',
       headline:
@@ -400,24 +400,24 @@ export const content = {
       length: 'En cours',
       city: 'Lausanne, CH',
       sector: 'Vidéo courte',
-      role: 'Projet personnel',
+      role: 'Fondateur · développeur IA',
       company: 'Shorts Studio',
       summary:
-        'Un système d’agents IA qui produit et publie des vidéos courtes : scripts, voix, scènes 3D, montage, rendu, contrôle et mise en ligne. Je l’ai construit et je l’exploite ; sa chaîne YouTube est monétisée.',
+        'Des agents IA qui produisent et publient des vidéos courtes de bout en bout : recherche, script, voix, 3D, montage, rendu, contrôle et mise en ligne. Sa chaîne YouTube est monétisée.',
       stats: [
         ['40 M', 'de vues en 30 jours sur TikTok et YouTube'],
-        ['3', 'environnements d’agents : Claude Code, Codex, Gemini'],
+        ['3', 'fournisseurs d’IA orchestrés : Anthropic, OpenAI, Google'],
       ],
       built: [
-        'Un poste de pilotage qui mène la production en jobs d’agents, de l’idée à la vidéo publiée, chaque étape avec son modèle et son niveau de raisonnement.',
-        '<b>Prévision des coûts :</b> chaque job est chiffré avant son lancement d’après les runs passés de son étape et de son modèle. Au-delà des limites d’usage, il attend dans une file ; une reprise est chiffrée selon que le cache de prompt est encore chaud.',
-        '<b>Suivi de l’usage :</b> contexte et coût de chaque session d’agent, sur Claude Code, Codex et Gemini.',
-        '<b>Des evals sur chaque rendu :</b> script, timing, images, scintillement, zones sûres, musique, et une relecture visuelle par un second modèle. Mes notes et mes refus deviennent des règles.',
+        '<b>Orchestration multi-modèles :</b> chaque étape tourne sur le modèle et le niveau de raisonnement les plus efficaces pour leur coût (Claude, GPT, Gemini), choisis d’après des benchmarks publics et les miens.',
+        '<b>Maîtrise des coûts :</b> estimation avant chaque job, coûts suivis par étape et par vidéo, prévisions de production, et répartition du travail entre fournisseurs pour tirer le maximum de chaque abonnement.',
+        '<b>Evals et relecture croisée :</b> contrôles automatiques sur chaque rendu, et des modèles de fournisseurs différents relisent le travail des autres. Mes notes et mes refus deviennent des règles.',
+        '<b>Tourne seul :</b> publication programmée sur TikTok et YouTube, nettoyage et sauvegardes.',
       ],
       brief: [
-        'Construit un poste de pilotage qui mène les jobs d’agents de l’idée à la vidéo publiée (scripts, voix, 3D, montage, rendu).',
-        'Chaque job est chiffré d’après les runs passés de son étape et de son modèle, et attend dans une file s’il dépasse les limites.',
-        'Des evals sur chaque rendu (script, timing, images, scintillement, musique) et une relecture visuelle par un second modèle.',
+        'Orchestration multi-modèles : le meilleur modèle et niveau de raisonnement par étape, d’après des benchmarks publics et maison.',
+        'Maîtrise des coûts : estimation par job, coûts suivis par vidéo, répartition entre fournisseurs pour rentabiliser chaque abonnement.',
+        'Evals sur chaque rendu, relecture croisée entre modèles, retours transformés en règles ; publication et sauvegardes programmées.',
       ],
       stack: [
         'Python',
