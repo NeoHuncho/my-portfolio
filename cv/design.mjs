@@ -36,7 +36,7 @@ function experience(job, t, current) {
     </div>
     <div class="node${current ? ' now' : ''}"></div>
     <div class="what">
-      <h3><a class="company out" href="${job.link}">${job.company}</a><span class="role">${job.role}</span></h3>
+      <h3>${job.link ? `<a class="company out" href="${job.link}">${job.company}</a>` : `<span class="company">${job.company}</span>`}<span class="role">${job.role}</span></h3>
       <p class="summary">${job.summary}</p>
       <dl class="stats">${job.stats.map(([v, l]) => `<div><dt>${v}</dt><dd>${l}</dd></div>`).join('')}</dl>
       <h4>${t.built}</h4>
@@ -68,6 +68,10 @@ const footer = (t, page) => `
 
 export function render(t) {
   const [featuredA, featuredB, ...small] = t.projects;
+  // With a flagship project, it leads page 1 with the latest job; the other jobs go to page 2.
+  const lead = t.flagship ? 1 : 0;
+  const first = t.experience.slice(0, 2 - lead);
+  const rest = t.experience.slice(2 - lead);
   return `<!doctype html>
 <html lang="${t.lang}">
 <head>
@@ -228,7 +232,10 @@ ul.ai li::before { content: ''; position: absolute; left: 0.4mm; top: 0.48em; wi
         (i) =>
           `<div class="col">${t.facts
             .slice(i, i + 3)
-            .map(([k, v, href]) => `<div><dt>${k}</dt><dd>${href ? `<a href="${href}">${v}</a>` : v}</dd></div>`)
+            .map(
+              ([k, v, href]) =>
+                `<div><dt>${k}</dt><dd>${href ? `<a href="${href}">${v}</a>` : v}</dd></div>`
+            )
             .join('')}</div>`
       )
       .join('')}
@@ -236,11 +243,19 @@ ul.ai li::before { content: ''; position: absolute; left: 0.4mm; top: 0.48em; wi
   </dl>
 
 
+  ${
+    t.flagship
+      ? `<section>
+    ${heading(1, t.sections.flagship)}
+    <div class="timeline">${experience(t.flagship, t, true)}</div>
+  </section>`
+      : ''
+  }
+
   <section>
-    ${heading(1, t.sections.experience)}
+    ${heading(1 + lead, t.sections.experience)}
     <div class="timeline">
-      ${experience(t.experience[0], t, true)}
-      ${experience(t.experience[1], t, false)}
+      ${first.map((job, i) => experience(job, t, !lead && i === 0)).join('')}
     </div>
   </section>
   ${footer(t, 1)}
@@ -249,12 +264,12 @@ ul.ai li::before { content: ''; position: absolute; left: 0.4mm; top: 0.48em; wi
 <div class="page">
   <section style="margin-top:0">
     <div class="timeline">
-      ${experience(t.experience[2], t, false)}
+      ${rest.map((job) => experience(job, t, false)).join('')}
     </div>
   </section>
 
   <section>
-    ${heading(2, t.sections.projects)}
+    ${heading(2 + lead, t.sections.projects)}
     <div class="grid">
       <p class="label">${t.projectsIntro}</p>
       <div class="projects">
@@ -273,14 +288,14 @@ ul.ai li::before { content: ''; position: absolute; left: 0.4mm; top: 0.48em; wi
   </section>
 
   <section>
-    ${heading(3, t.sections.skills)}
+    ${heading(3 + lead, t.sections.skills)}
     <div class="rows">
       ${t.skills.map(([k, v]) => `<div class="row"><p class="label">${k}</p><p class="val">${v.replaceAll(' · ', '<i>·</i>')}</p></div>`).join('')}
     </div>
   </section>
 
   <section class="edu">
-    ${heading(4, t.sections.education)}
+    ${heading(4 + lead, t.sections.education)}
     <div class="timeline">
       ${t.education
         .map(
@@ -300,7 +315,7 @@ ul.ai li::before { content: ''; position: absolute; left: 0.4mm; top: 0.48em; wi
   </section>
 
   <section>
-    ${heading(5, t.sections.more)}
+    ${heading(5 + lead, t.sections.more)}
     <div class="rows">
       ${t.more.map(([k, v]) => `<div class="row"><p class="label">${k}</p><p class="val">${v.replaceAll(' · ', '<i>·</i>')}</p></div>`).join('')}
     </div>
@@ -311,4 +326,3 @@ ul.ai li::before { content: ''; position: absolute; left: 0.4mm; top: 0.48em; wi
 </body>
 </html>`;
 }
-

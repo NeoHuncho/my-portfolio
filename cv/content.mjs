@@ -6,13 +6,14 @@ export const content = {
     lang: 'en',
     file: 'CV_EN_William_Guinaudie',
     title: 'William Guinaudie · CV',
-    role: 'Senior Full-stack Developer · TypeScript',
+    role: 'Forward Deployed Engineer · Full-stack · AI agents',
     tagline:
-      'Full-stack developer, five years in TypeScript (React, Node, NestJS, PostgreSQL). I build business software end to end, from the interface to deployment. Today on a Swiss pension and wealth-planning platform; before that, three years at a bike-leasing start-up. I work with AI coding agents every day, and set up the codebase so they work well in it.',
+      'Full-stack engineer, five years building products at start-ups and an agency, from the interface to deployment (TypeScript, React, Node, PostgreSQL, Python). Since October 2026 I have built and run Shorts Studio, a system of AI agents that makes and publishes short videos. Its channels reached 40 million views in 30 days on TikTok and YouTube.',
     // The plain one-page version for application portals (cv/portal.mjs).
     portal: {
       file: 'CV_EN_William_Guinaudie_ATS',
-      headline: 'Senior Full-stack Developer · TypeScript · business software for start-ups and agencies',
+      headline:
+        'Forward Deployed Engineer · full-stack TypeScript and Python · AI agents in production',
       contact: [
         'Lausanne, Switzerland | +41 78 210 18 12 | william.guinaudie@gmail.com',
         'linkedin.com/in/william-g-178156180 | github.com/NeoHuncho | williamguinaudie.com',
@@ -21,23 +22,33 @@ export const content = {
       sections: {
         profile: 'Profile',
         highlights: 'Highlights',
+        flagship: 'Current project',
         experience: 'Experience',
         projects: 'Side projects',
         skills: 'Skills',
-        education: 'Education',
+        education: 'Education and certifications',
         certifications: 'Certifications',
         languages: 'Languages',
       },
       highlights: [
-        'Swiss domain knowledge: retirement planning across the three pillars (LPP, 3a, 3b) and accounts for the self-employed.',
-        'Technical owner of three modules at Zenride (Product, Finance, DevOps); first of 9 developers for features shipped and support resolved in H1 2025.',
-        'AI-assisted development in a team: guides for agents, agents working in parallel, scheduled codebase audits.',
+        'Built Shorts Studio, a system of AI agents for short videos; its channels reached 40 million views in 30 days.',
+        'Set up a client codebase for AI agents at Apptitude: agent guides, a git worktree per agent, scheduled audits.',
+        'Technical owner of three modules at Zenride; first of 9 developers for features shipped and support resolved in H1 2025.',
       ],
       skills: [
-        ['Languages and frameworks', 'TypeScript, React, Next.js, React Native, Node.js, NestJS, Express'],
+        [
+          'Languages and frameworks',
+          'TypeScript, Python, React, Next.js, React Native, Node.js, NestJS, Express',
+        ],
+        [
+          'AI agents',
+          'Claude Code, Codex, Gemini, MCP servers, evals, cost forecasting for agent jobs',
+        ],
         ['Data', 'PostgreSQL, MySQL, MongoDB, MikroORM, Sequelize'],
-        ['Infrastructure and quality', 'Docker, Kubernetes, ArgoCD, CI/CD, Sentry, Playwright, Jest'],
-        ['AI', 'Claude Code, Codex, MCP servers'],
+        [
+          'Infrastructure and quality',
+          'Docker, Kubernetes, ArgoCD, CI/CD, Sentry, Playwright, Jest',
+        ],
       ],
       languages: 'French and English: native | German: A2 (school level)',
     },
@@ -50,11 +61,16 @@ export const content = {
       ['Languages', 'English, French native · German A2'],
       ['Portfolio', 'williamguinaudie.com', 'https://www.williamguinaudie.com/?lang=en'],
       ['GitHub', 'github.com/NeoHuncho', 'https://github.com/NeoHuncho'],
-      ['LinkedIn', 'linkedin.com/in/william-g-178156180', 'https://www.linkedin.com/in/william-g-178156180/'],
+      [
+        'LinkedIn',
+        'linkedin.com/in/william-g-178156180',
+        'https://www.linkedin.com/in/william-g-178156180/',
+      ],
     ],
     site: 'https://www.williamguinaudie.com/?lang=en',
     qrCaption: 'The interactive version, with a playable replay of my agent radar on Pomi.',
     sections: {
+      flagship: 'Current project',
       experience: 'Experience',
       projects: 'Side projects',
       skills: 'Tools I use',
@@ -63,10 +79,46 @@ export const content = {
     },
     built: 'What I built',
     ai: 'AI agent tooling',
+    // The project the CV leads with, before the experience (cv/design.mjs, cv/portal.mjs).
+    flagship: {
+      when: '10.2026 – now',
+      length: 'Current',
+      city: 'Lausanne, CH',
+      sector: 'Short-form video',
+      role: 'Own project',
+      company: 'Shorts Studio',
+      summary:
+        'A system of AI agents that makes and publishes short videos: ideas, scripts, voice, 3D scenes, edit, render, review and upload. I built it and run it, and its YouTube channel is monetised.',
+      stats: [
+        ['40M', 'views in 30 days on TikTok and YouTube'],
+        ['3', 'agent harnesses: Claude Code, Codex, Gemini'],
+      ],
+      built: [
+        'A control room that runs the pipeline as agent jobs on a board, from the idea slate to the published video, each step with its own model and reasoning effort.',
+        '<b>Cost forecasting:</b> each job is priced before it starts, from past runs of the same step, model and effort. Work that would go over the usage limits waits in a queue, and a resumed job is priced by whether its prompt cache is still warm.',
+        '<b>Usage tracking:</b> context size and cost of every agent session, across Claude Code, Codex and Gemini.',
+        '<b>Evals on every render:</b> script, timing, frames, flicker, safe zones and music, plus a visual review by a second model. My notes and rejections become rules for the next slate.',
+      ],
+      brief: [
+        'Built a control room that runs agent jobs from idea to published video: scripts, voice, 3D scenes, edit, render, review.',
+        'Each job is priced before it starts from past runs of its step, model and effort; work over the usage limits waits in a queue.',
+        'Evals on every render (script, timing, frames, flicker, safe zones, music) and a visual review by a second model.',
+      ],
+      stack: [
+        'Python',
+        'Claude Code',
+        'Codex',
+        'Gemini',
+        'HyperFrames',
+        'Blender',
+        'OpenCV',
+        'Whisper',
+      ],
+    },
     experience: [
       {
-        when: '03.2026 – now',
-        length: 'Current role',
+        when: '03.2026 – 10.2026',
+        length: '8 months',
         city: 'Lausanne, CH',
         role: 'Full-stack Developer',
         company: 'Apptitude',
@@ -85,14 +137,14 @@ export const content = {
           'A report module with PDF export, and wealth dashboards on AG Grid and AG Charts, down to each property’s debt ratio and net yield.',
         ],
         ai: [
-          '<b>Guides for agents:</b> no model has seen our in-house libraries, so I wrote guides in the repo that explain them. Team feedback becomes rules along the way (a bad call in a plan, a review comment), when it changes how the next agent works.',
-          '<b>Several agents in parallel:</b> each works in its own copy of the repo (a git worktree), with its own environment and database copy, so each takes a task from start to finish, QA included, without getting in the others’ way.',
+          '<b>Guides for agents:</b> no model has seen our in-house libraries, so I wrote guides in the repo that explain them. Team feedback becomes rules when it changes how the next agent works.',
+          '<b>Several agents in parallel:</b> each works in its own git worktree, with its own environment and database copy, and takes a task from start to finish, QA included.',
           '<b>Scheduled audits:</b> agents go through the codebase for performance, security, bugs and code quality, and report each finding, with a plan, to one dashboard.',
         ],
         brief: [
-          'Built retirement planning (LPP buy-backs per affiliation plan, 3a and 3b withdrawals, compared scenarios) and the balance sheet for self-employed clients.',
+          'Built retirement planning (LPP buy-backs, 3a and 3b withdrawals, compared scenarios) and the self-employed balance sheet.',
           'Built PDF reports and wealth dashboards: debt ratio and net yield for each property.',
-          'Set up the codebase for AI agents (Claude Code, Codex): guides to our in-house libraries, several agents in parallel, scheduled security and performance audits.',
+          'Set up the codebase for AI agents (Claude Code, Codex): guides, parallel agents, scheduled security and performance audits.',
         ],
         stack: [
           'Next.js',
@@ -126,11 +178,11 @@ export const content = {
           'A multi-portal web app: employee leasing, retailer checkout, contracts and fleet dashboards.',
           'The fleet management backend: contract lifecycle, payments, insurance and third-party integrations.',
           'Containerised the infrastructure: Docker, Kubernetes and ArgoCD on OVH Cloud, with Sentry and Jest.',
-          'Adopted AI coding tools early (GitHub Copilot, then Claude Code), with my own rules for AI reviews on pull requests.',
+          'Adopted AI coding tools early (GitHub Copilot, then Claude Code), with my own rules for AI reviews.',
         ],
         brief: [
           'Technical owner of the Product, Finance and DevOps modules.',
-          'Built, front and back end, the app with 4 portals (employees, employers, retailers, fleet) and the fleet management backend: contracts, payments, insurance.',
+          'Built, front and back end, the app with 4 portals and the fleet management backend (contracts, payments, insurance).',
           'Set up deployment on Kubernetes (Docker, ArgoCD, OVHcloud) with Sentry monitoring.',
         ],
         stack: [
@@ -163,10 +215,8 @@ export const content = {
           ['Auchan', 'acquired the company'],
         ],
         built: [
-          'Ported the PHP shop to React and TypeScript, with new features and a better UX.',
-          'A React Native shopping app for iOS and Android.',
-          'The order management system, and slot allocation for efficient milkman-style delivery rounds.',
-          'The Node and PHP backend on OVH, and the original WordPress and WooCommerce site.',
+          'Ported the PHP shop to React and TypeScript, and built the React Native app (iOS, Android).',
+          'Order management and delivery slot allocation, on a Node and PHP backend.',
         ],
         brief: [
           'Ported the shop from PHP to React and TypeScript, and shipped the React Native app (iOS, Android).',
@@ -194,7 +244,8 @@ export const content = {
         meta: 'Web · Desktop · iOS · Android · Wear OS',
         body: 'A focus timer that knows what each session is for: a task said out loud becomes a clean task through AI. One codebase for every device, self-hosted.',
         ai: 'An automated pipeline: twice a day, scheduled agents find the work (feedback, errors, security, performance), plan it and build it; I decide what ships.',
-        brief: 'self-hosted focus app, one codebase for web, desktop and mobile, run as an automated pipeline: scheduled agent runs find the work, plan it and build it; I decide what ships.',
+        brief:
+          'self-hosted focus app for web, desktop and mobile; scheduled agent runs find, plan and build the work.',
         stack: 'React · NestJS · PostgreSQL · Tauri · OpenRouter',
         link: 'github.com/Host-It-Labs/pomi',
       },
@@ -210,7 +261,8 @@ export const content = {
         name: 'GameHub',
         meta: 'Web · Mobile',
         body: 'Original tabletop games I design and build. Play solo against bots, or with friends from an invite link.',
-        brief: 'tabletop games I design and build, playable in the browser against bots or friends.',
+        brief:
+          'tabletop games I design and build, playable in the browser against bots or friends.',
         ai: 'Agents test every change in a real browser on phone, tablet and desktop; bot-versus-bot simulations check a game’s balance before a rule changes.',
         stack: 'Next.js · React · three.js · Node · SQLite',
         link: 'github.com/Host-It-Labs/gamehub',
@@ -221,17 +273,11 @@ export const content = {
         body: 'Merged pull requests in <a href="https://github.com/go-vikunja/vikunja">Vikunja</a>, <a href="https://github.com/toeverything/AFFiNE">AFFiNE</a> and <a href="https://github.com/home-assistant/brands">Home Assistant</a>.',
         stack: 'Go · Vue · Electron · Python',
       },
-      {
-        name: 'Brawl Max',
-        meta: '2021 – 2022',
-        body: 'A React Native companion app for players, published on iOS and Android.',
-        stack: 'React Native · Node · GCP · Firebase',
-      },
     ],
     skills: [
       [
-        'AI-assisted dev',
-        'Claude Code · Codex · MCP servers · Agent guides and repo memory · Scheduled agent runs · Parallel agents in worktrees',
+        'AI agents',
+        'Claude Code · Codex · Gemini · MCP servers · Evals · Cost forecasting · Parallel agents in worktrees',
       ],
       [
         'Frontend',
@@ -239,7 +285,7 @@ export const content = {
       ],
       [
         'Backend',
-        'Node · NestJS · Express · PostgreSQL · MySQL · MongoDB · MikroORM · Sequelize · Python',
+        'Node · NestJS · Python · Express · PostgreSQL · MySQL · MongoDB · MikroORM · Sequelize',
       ],
       [
         'Infra & quality',
@@ -258,7 +304,8 @@ export const content = {
       {
         when: '07.2021',
         city: 'Online',
-        title: 'Developer certifications: Responsive Web Design, JavaScript Algorithms and Data Structures',
+        title:
+          'Developer certifications: Responsive Web Design, JavaScript Algorithms and Data Structures',
         school: 'freeCodeCamp',
         detail: 'About 300 hours each, verifiable at freecodecamp.org/neohuncho.',
       },
@@ -269,19 +316,20 @@ export const content = {
         'Mountains and outdoor sport · Hardware and self-hosting on my homelab · Designing tabletop games',
       ],
     ],
-    footer: 'October 2026',
+    footer: 'December 2026',
   },
 
   fr: {
     lang: 'fr',
     file: 'CV_FR_William_Guinaudie',
     title: 'William Guinaudie · CV',
-    role: 'Développeur full-stack senior · TypeScript',
+    role: 'Forward Deployed Engineer · Full-stack · Agents IA',
     tagline:
-      'Développeur full-stack, cinq ans en TypeScript (React, Node, NestJS, PostgreSQL). Je développe des logiciels métier de bout en bout, de l’interface au déploiement. Aujourd’hui sur une plateforme suisse de prévoyance et de patrimoine ; avant, trois ans dans une start-up de leasing de vélos. Je travaille au quotidien avec des agents de code IA, et j’outille la codebase pour qu’ils y soient fiables.',
+      'Développeur full-stack, cinq ans en start-up et en agence, de l’interface au déploiement (TypeScript, React, Node, PostgreSQL, Python). Depuis octobre 2026, je développe et j’exploite Shorts Studio, un système d’agents IA qui produit et publie des vidéos courtes. Ses chaînes ont atteint 40 millions de vues en 30 jours.',
     portal: {
       file: 'CV_FR_William_Guinaudie_ATS',
-      headline: 'Développeur full-stack senior · TypeScript · logiciels métier en start-up et en agence',
+      headline:
+        'Forward Deployed Engineer · full-stack TypeScript et Python · agents IA en production',
       contact: [
         'Lausanne, Suisse | +41 78 210 18 12 | william.guinaudie@gmail.com',
         'linkedin.com/in/william-g-178156180 | github.com/NeoHuncho | williamguinaudie.com',
@@ -290,23 +338,33 @@ export const content = {
       sections: {
         profile: 'Profil',
         highlights: 'Points forts',
+        flagship: 'Projet en cours',
         experience: 'Expérience',
         projects: 'Projets personnels',
         skills: 'Compétences',
-        education: 'Formation',
+        education: 'Formation et certifications',
         certifications: 'Certifications',
         languages: 'Langues',
       },
       highlights: [
-        'Domaine suisse : planification de la retraite sur les trois piliers (LPP, 3a, 3b) et comptabilité des indépendants.',
-        'Responsable technique de trois modules chez Zenride (Produit, Finance, DevOps) ; 1er sur 9 développeurs en fonctionnalités livrées et support résolu au premier semestre 2025.',
-        'Développement assisté par IA en équipe : guides pour les agents, agents en parallèle, audits planifiés de la codebase.',
+        'Construit Shorts Studio, un système d’agents IA dont les vidéos ont atteint 40 millions de vues en 30 jours.',
+        'Outillé pour les agents IA la codebase d’un client chez Apptitude : guides, un worktree par agent, audits planifiés.',
+        'Responsable de trois modules chez Zenride ; 1er sur 9 développeurs en fonctionnalités livrées et support résolu (S1 2025).',
       ],
       skills: [
-        ['Langages et frameworks', 'TypeScript, React, Next.js, React Native, Node.js, NestJS, Express'],
+        [
+          'Langages et frameworks',
+          'TypeScript, Python, React, Next.js, React Native, Node.js, NestJS, Express',
+        ],
+        [
+          'Agents IA',
+          'Claude Code, Codex, Gemini, serveurs MCP, evals, prévision des coûts des jobs d’agents',
+        ],
         ['Données', 'PostgreSQL, MySQL, MongoDB, MikroORM, Sequelize'],
-        ['Infrastructure et qualité', 'Docker, Kubernetes, ArgoCD, CI/CD, Sentry, Playwright, Jest'],
-        ['IA', 'Claude Code, Codex, serveurs MCP'],
+        [
+          'Infrastructure et qualité',
+          'Docker, Kubernetes, ArgoCD, CI/CD, Sentry, Playwright, Jest',
+        ],
       ],
       languages: 'Français et anglais : langues maternelles | Allemand : A2 (niveau scolaire)',
     },
@@ -319,11 +377,16 @@ export const content = {
       ['Langues', 'Français, anglais natifs · allemand A2'],
       ['Portfolio', 'williamguinaudie.com', 'https://www.williamguinaudie.com/?lang=fr'],
       ['GitHub', 'github.com/NeoHuncho', 'https://github.com/NeoHuncho'],
-      ['LinkedIn', 'linkedin.com/in/william-g-178156180', 'https://www.linkedin.com/in/william-g-178156180/'],
+      [
+        'LinkedIn',
+        'linkedin.com/in/william-g-178156180',
+        'https://www.linkedin.com/in/william-g-178156180/',
+      ],
     ],
     site: 'https://www.williamguinaudie.com/?lang=fr',
     qrCaption: 'La version interactive, avec une version jouable de mon radar d’agents sur Pomi.',
     sections: {
+      flagship: 'Projet en cours',
       experience: 'Expérience',
       projects: 'Projets perso',
       skills: 'Outils',
@@ -332,10 +395,45 @@ export const content = {
     },
     built: 'Ce que j’ai construit',
     ai: 'Outillage des agents IA',
+    flagship: {
+      when: '10.2026 – auj.',
+      length: 'En cours',
+      city: 'Lausanne, CH',
+      sector: 'Vidéo courte',
+      role: 'Projet personnel',
+      company: 'Shorts Studio',
+      summary:
+        'Un système d’agents IA qui produit et publie des vidéos courtes : scripts, voix, scènes 3D, montage, rendu, contrôle et mise en ligne. Je l’ai construit et je l’exploite ; sa chaîne YouTube est monétisée.',
+      stats: [
+        ['40 M', 'de vues en 30 jours sur TikTok et YouTube'],
+        ['3', 'environnements d’agents : Claude Code, Codex, Gemini'],
+      ],
+      built: [
+        'Un poste de pilotage qui mène la production en jobs d’agents, de l’idée à la vidéo publiée, chaque étape avec son modèle et son niveau de raisonnement.',
+        '<b>Prévision des coûts :</b> chaque job est chiffré avant son lancement d’après les runs passés de son étape et de son modèle. Au-delà des limites d’usage, il attend dans une file ; une reprise est chiffrée selon que le cache de prompt est encore chaud.',
+        '<b>Suivi de l’usage :</b> contexte et coût de chaque session d’agent, sur Claude Code, Codex et Gemini.',
+        '<b>Des evals sur chaque rendu :</b> script, timing, images, scintillement, zones sûres, musique, et une relecture visuelle par un second modèle. Mes notes et mes refus deviennent des règles.',
+      ],
+      brief: [
+        'Construit un poste de pilotage qui mène les jobs d’agents de l’idée à la vidéo publiée (scripts, voix, 3D, montage, rendu).',
+        'Chaque job est chiffré d’après les runs passés de son étape et de son modèle, et attend dans une file s’il dépasse les limites.',
+        'Des evals sur chaque rendu (script, timing, images, scintillement, musique) et une relecture visuelle par un second modèle.',
+      ],
+      stack: [
+        'Python',
+        'Claude Code',
+        'Codex',
+        'Gemini',
+        'HyperFrames',
+        'Blender',
+        'OpenCV',
+        'Whisper',
+      ],
+    },
     experience: [
       {
-        when: '03.2026 – auj.',
-        length: 'Poste actuel',
+        when: '03.2026 – 10.2026',
+        length: '8 mois',
         city: 'Lausanne, CH',
         role: 'Développeur Full-stack',
         company: 'Apptitude',
@@ -354,14 +452,14 @@ export const content = {
           'Un module de rapports avec export PDF, et des dashboards patrimoniaux sur AG Grid et AG Charts, jusqu’au taux d’endettement et au rendement net de chaque bien.',
         ],
         ai: [
-          '<b>Des guides pour les agents :</b> aucun modèle ne connaît nos librairies maison, alors j’ai écrit dans le repo des guides qui les expliquent. Les retours de l’équipe y deviennent des règles (un mauvais choix dans un plan, un commentaire de relecture), quand ils changent le travail du prochain agent.',
-          '<b>Plusieurs agents en parallèle :</b> chacun travaille dans sa propre copie du repo (un worktree git), avec son environnement et sa copie de la base, et mène une tâche de bout en bout, QA comprise, sans gêner les autres.',
+          '<b>Des guides pour les agents :</b> aucun modèle ne connaît nos librairies maison, alors j’ai écrit dans le repo des guides qui les expliquent. Les retours de l’équipe y deviennent des règles quand ils changent le travail du prochain agent.',
+          '<b>Plusieurs agents en parallèle :</b> chacun travaille dans son worktree git, avec son environnement et sa copie de la base, et mène une tâche de bout en bout, QA comprise.',
           '<b>Des audits planifiés :</b> des agents passent la codebase en revue (performance, sécurité, bugs, qualité du code) et remontent leurs constats, chacun avec un plan, dans un même dashboard.',
         ],
         brief: [
-          'Développé la planification de la retraite (rachat LPP par plan d’affiliation, retraits 3a et 3b, scénarios comparés) et le bilan des indépendants.',
+          'Développé la planification de la retraite (rachat LPP, retraits 3a et 3b, scénarios comparés) et le bilan des indépendants.',
           'Développé les rapports PDF et les tableaux de bord patrimoniaux : endettement, rendement net par bien immobilier.',
-          'Outillé la codebase pour les agents IA (Claude Code, Codex) : guides de nos librairies internes, plusieurs agents en parallèle, audits planifiés de sécurité et de performance.',
+          'Outillé la codebase pour les agents IA (Claude Code, Codex) : guides, agents en parallèle, audits planifiés.',
         ],
         stack: [
           'Next.js',
@@ -386,7 +484,7 @@ export const content = {
         sector: 'Leasing de vélos salariés',
         team: '9 développeurs',
         summary:
-          'Une start-up en forte croissance, 9 développeurs. Front et back d’une plateforme pour salariés, employeurs, magasins et équipe flotte. Au premier semestre 2025, 1er des neuf en fonctionnalités livrées et support résolu.',
+          'Une start-up en forte croissance, 9 développeurs. Front et back d’une plateforme pour salariés, employeurs, magasins et équipe flotte. Au S1 2025, 1er des neuf en fonctionnalités livrées et support résolu.',
         stats: [
           ['3', 'modules en responsabilité : Produit, Finance, DevOps'],
           ['4', 'portails dans une app'],
@@ -395,11 +493,11 @@ export const content = {
           'Une app web multi-portails : leasing salarié, caisse magasin, contrats et dashboards de flotte.',
           'Le backend de gestion de flotte : contrats, paiements, assurances et intégrations tierces.',
           'L’infrastructure conteneurisée : Docker, Kubernetes et ArgoCD sur OVH Cloud, avec Sentry et Jest.',
-          'Adopté tôt les outils de code IA (GitHub Copilot, puis Claude Code), avec mes propres règles pour les relectures IA des pull requests.',
+          'Adopté tôt les outils de code IA (GitHub Copilot, puis Claude Code), avec mes règles de relecture IA.',
         ],
         brief: [
           'Responsable technique des modules Produit, Finance et DevOps.',
-          'Développé, front et back, l’application à 4 portails (salariés, employeurs, magasins, flotte) et le backend de gestion de flotte : contrats, paiements, assurances.',
+          'Développé, front et back, l’application à 4 portails et le backend de gestion de flotte (contrats, paiements, assurances).',
           'Mis en place le déploiement sur Kubernetes (Docker, ArgoCD, OVHcloud) avec monitoring Sentry.',
         ],
         stack: [
@@ -432,10 +530,8 @@ export const content = {
           ['Auchan', 'a racheté l’entreprise'],
         ],
         built: [
-          'Migration de la boutique PHP vers React et TypeScript, avec de nouvelles features et une meilleure UX.',
-          'Une app de courses React Native pour iOS et Android.',
-          'La gestion des commandes, et l’allocation de créneaux pour des tournées façon livreur de lait.',
-          'Le backend Node et PHP sur OVH, et le site d’origine WordPress et WooCommerce.',
+          'Migration de la boutique PHP vers React et TypeScript, et l’app React Native (iOS, Android).',
+          'La gestion des commandes et des créneaux de livraison, sur un backend Node et PHP.',
         ],
         brief: [
           'Migré la boutique de PHP vers React et TypeScript, et livré l’application mobile React Native (iOS, Android).',
@@ -461,9 +557,10 @@ export const content = {
       {
         name: 'Pomi',
         meta: 'Web · Desktop · iOS · Android · Wear OS',
-        body: 'Un minuteur de concentration qui sait à quoi sert chaque session : une tâche dite à voix haute, l’IA la met au propre. Une codebase pour tous les appareils, auto-hébergée.',
-        ai: 'Un pipeline automatisé : deux fois par jour, des agents planifiés trouvent le travail (retours, erreurs, sécurité, performance), le planifient et l’implémentent ; je décide de ce qui est livré.',
-        brief: 'application de concentration auto-hébergée, une codebase pour le web, le desktop et le mobile, développée en pipeline automatisé : des runs d’agents planifiés trouvent le travail, le planifient et l’implémentent ; je décide de ce qui est livré.',
+        body: 'Un minuteur de concentration qui sait à quoi sert chaque session : une tâche dite à voix haute, l’IA la met au propre. Auto-hébergé, sur tous les appareils.',
+        ai: 'Deux fois par jour, des agents planifiés trouvent le travail, le planifient et l’implémentent ; je décide de ce qui est livré.',
+        brief:
+          'application de concentration auto-hébergée (web, desktop, mobile), développée par des runs d’agents planifiés.',
         stack: 'React · NestJS · PostgreSQL · Tauri · OpenRouter',
         link: 'github.com/Host-It-Labs/pomi',
       },
@@ -478,8 +575,9 @@ export const content = {
       {
         name: 'GameHub',
         meta: 'Web · Mobile',
-        body: 'Des jeux de société originaux, que je conçois et développe. En solo contre des bots, ou entre amis avec un lien d’invitation.',
-        brief: 'des jeux de société que je conçois et développe, jouables dans le navigateur contre des bots ou entre amis.',
+        body: 'Des jeux de société originaux que je conçois et développe, contre des bots ou entre amis.',
+        brief:
+          'jeux de société que je conçois et développe, jouables en ligne contre des bots ou entre amis.',
         ai: 'Des agents testent chaque changement dans un vrai navigateur, sur mobile, tablette et desktop ; des simulations bot contre bot vérifient l’équilibre avant qu’une règle change.',
         stack: 'Next.js · React · three.js · Node · SQLite',
         link: 'github.com/Host-It-Labs/gamehub',
@@ -490,17 +588,11 @@ export const content = {
         body: 'Des pull requests mergées dans <a href="https://github.com/go-vikunja/vikunja">Vikunja</a>, <a href="https://github.com/toeverything/AFFiNE">AFFiNE</a> et <a href="https://github.com/home-assistant/brands">Home Assistant</a>.',
         stack: 'Go · Vue · Electron · Python',
       },
-      {
-        name: 'Brawl Max',
-        meta: '2021 – 2022',
-        body: 'Une app compagnon React Native, publiée sur iOS et Android.',
-        stack: 'React Native · Node · GCP · Firebase',
-      },
     ],
     skills: [
       [
-        'Dév. assisté par IA',
-        'Claude Code · Codex · Serveurs MCP · Guides et mémoire des agents · Runs planifiés · Agents en parallèle en worktrees',
+        'Agents IA',
+        'Claude Code · Codex · Gemini · Serveurs MCP · Evals · Prévision des coûts · Agents en parallèle',
       ],
       [
         'Frontend',
@@ -508,7 +600,7 @@ export const content = {
       ],
       [
         'Backend',
-        'Node · NestJS · Express · PostgreSQL · MySQL · MongoDB · MikroORM · Sequelize · Python',
+        'Node · NestJS · Python · Express · PostgreSQL · MySQL · MongoDB · MikroORM · Sequelize',
       ],
       [
         'Infra et qualité',
@@ -522,12 +614,13 @@ export const content = {
         title: 'Bachelor of Commerce, majeure Business Technology Management',
         school: 'Université Concordia, John Molson School of Business',
         detail:
-          'Cours techniques : développement d’applications, bases de données, systèmes d’information, sécurité et audit IT. Aussi : gestion de projet.',
+          'Cours techniques : développement d’applications, bases de données, systèmes d’information, sécurité et audit IT.',
       },
       {
         when: '07.2021',
         city: 'En ligne',
-        title: 'Certifications développeur : Responsive Web Design, JavaScript Algorithms and Data Structures',
+        title:
+          'Certifications développeur : Responsive Web Design, JavaScript Algorithms and Data Structures',
         school: 'freeCodeCamp',
         detail: 'Environ 300 heures chacune, vérifiables sur freecodecamp.org/neohuncho.',
       },
@@ -538,6 +631,6 @@ export const content = {
         'La montagne et le sport en plein air · Le hardware et l’auto-hébergement · Concevoir des jeux de société',
       ],
     ],
-    footer: 'Octobre 2026',
+    footer: 'Décembre 2026',
   },
 };

@@ -201,10 +201,18 @@ disagree, ask rather than guess.
 - A classic Swiss CV with subtle touches of the site: no skill bars or ratings, links clickable but
   styled as plain text, no References line (no « Certificats de travail et références sur demande
   »), no GPA.
-- The designed CV is titled "Senior Full-stack Developer · TypeScript" / « Développeur full-stack
-  senior · TypeScript », with a profile paragraph instead of the hero line. No "How I work" section,
-  no PR counts, no model names, the Zenride AI block cut to one bullet, the Zenride ranking in the
-  summary in neutral words, no Redis or AWS.
+- Since 2026-12-06 both CVs are positioned for start-ups as a Forward Deployed Engineer: the
+  designed CV is titled "Forward Deployed Engineer · Full-stack · AI agents" / « Forward Deployed
+  Engineer · Full-stack · Agents IA » (the job title stays in English in French, as French ads
+  use it), with a profile paragraph instead of the hero line. The site's titles stay full-stack
+  until the site is reworked.
+- Shorts Studio leads both CVs as `flagship` in `cv/content.mjs` ("Current project", before the
+  experience). Its facts come from the private `../shorts-studio` repo; the 40 million views in 30
+  days on TikTok and YouTube is the owner's figure. Never list unbuilt features as built.
+- Apptitude ended in October 2026 (03.2026 – 10.2026). Both CVs must fit their pages in both
+  languages: the designed CV on two pages, the plain CV on one, nothing under the footer.
+- No "How I work" section, no PR counts, no model names, the Zenride AI block cut to one bullet,
+  the Zenride ranking in the summary in neutral words, no Redis or AWS.
 
 ## French and English
 

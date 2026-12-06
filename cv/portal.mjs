@@ -44,7 +44,7 @@ h1 { font-size: 16pt; line-height: 1.1; }
 h2 { margin-top: 3mm; padding-bottom: 0.5mm; border-bottom: 0.6pt solid #1a1a1a; font-size: 10pt; }
 h2 + * { margin-top: 1.2mm; }
 h3 { font-size: 9.4pt; margin-top: 2mm; }
-.job:first-of-type h3 { margin-top: 1.2mm; }
+h2 + .job h3 { margin-top: 1.2mm; }
 .meta { margin-top: 0.3mm; color: #444; }
 ul { list-style: none; margin-top: 0.6mm; }
 li { position: relative; padding-left: 5mm; margin-top: 0.35mm; }
@@ -64,6 +64,8 @@ p.row { margin-top: 0.5mm; }
   <h2>${s.highlights}</h2>
   ${ul(p.highlights)}
 
+  ${t.flagship ? `<h2>${s.flagship}</h2>${job(t.flagship)}` : ''}
+
   <h2>${s.experience}</h2>
   ${t.experience.map(job).join('')}
 
@@ -77,7 +79,6 @@ p.row { margin-top: 0.5mm; }
   <p>${degree.title} | ${degree.school.split(',')[0]}, ${degree.city.replace(/, CA$/, '')} | ${degree.when.slice(3, 7)} – ${degree.when.slice(-4)}</p>
   <p class="meta">${degree.detail}</p>
 
-  <h2>${s.certifications}</h2>
   ${certs.map((c) => `<p class="row">${c.title} | ${c.school} | ${c.when.slice(-4)}</p>`).join('')}
 
   <h2>${s.languages}</h2>
