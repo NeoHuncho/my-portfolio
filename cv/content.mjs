@@ -31,7 +31,7 @@ export const content = {
         languages: 'Languages',
       },
       highlights: [
-        'Built Shorts Studio, a system of AI agents for short videos; its channels reached 40 million views in 30 days.',
+        'Built Shorts Studio (AI video agents): 40M views in 30 days on <a href="https://www.tiktok.com/@fanal">TikTok</a> and <a href="https://www.youtube.com/@UraStories">YouTube</a>; YouTube channel monetised.',
         'Set up a client codebase for AI agents at Apptitude: agent guides, a git worktree per agent, scheduled audits.',
         'Technical owner of three modules at Zenride; first of 9 developers for features shipped and support resolved in H1 2025.',
       ],
@@ -68,7 +68,7 @@ export const content = {
       ],
     ],
     site: 'https://www.williamguinaudie.com/?lang=en',
-    qrCaption: 'The interactive version, with a playable replay of my agent radar on Pomi.',
+    qrLabel: 'Interactive portfolio',
     sections: {
       flagship: 'Current project',
       experience: 'Experience',
@@ -88,9 +88,9 @@ export const content = {
       role: 'Founder & AI engineer',
       company: 'Shorts Studio',
       summary:
-        'AI agents that make and publish short videos end to end: research, script, voice, 3D, edit, render, review and upload. Its YouTube channel is monetised.',
+        'AI agents that make and publish short videos end to end: research, script, voice, 3D, edit, render, review and upload. The <a class="channel" href="https://www.youtube.com/@UraStories">YouTube</a> channel is monetised.',
       stats: [
-        ['40M', 'views in 30 days on TikTok and YouTube'],
+        ['40M', 'views in 30 days on <a class="channel" href="https://www.tiktok.com/@fanal">TikTok</a> and <a class="channel" href="https://www.youtube.com/@UraStories">YouTube</a>'],
         ['3', 'AI providers orchestrated: Anthropic, OpenAI, Google'],
       ],
       built: [
@@ -347,7 +347,7 @@ export const content = {
         languages: 'Langues',
       },
       highlights: [
-        'Construit Shorts Studio, un système d’agents IA dont les vidéos ont atteint 40 millions de vues en 30 jours.',
+        'Construit Shorts Studio (agents IA vidéo) : 40 M de vues en 30 jours sur <a href="https://www.tiktok.com/@fanal">TikTok</a> et <a href="https://www.youtube.com/@UraStories">YouTube</a>, chaîne YouTube monétisée.',
         'Outillé pour les agents IA la codebase d’un client chez Apptitude : guides, un worktree par agent, audits planifiés.',
         'Responsable de trois modules chez Zenride ; 1er sur 9 développeurs en fonctionnalités livrées et support résolu (S1 2025).',
       ],
@@ -384,7 +384,7 @@ export const content = {
       ],
     ],
     site: 'https://www.williamguinaudie.com/?lang=fr',
-    qrCaption: 'La version interactive, avec une version jouable de mon radar d’agents sur Pomi.',
+    qrLabel: 'Portfolio interactif',
     sections: {
       flagship: 'Projet en cours',
       experience: 'Expérience',
@@ -403,9 +403,9 @@ export const content = {
       role: 'Fondateur · développeur IA',
       company: 'Shorts Studio',
       summary:
-        'Des agents IA qui produisent et publient des vidéos courtes de bout en bout : recherche, script, voix, 3D, montage, rendu, contrôle et mise en ligne. Sa chaîne YouTube est monétisée.',
+        'Des agents IA qui produisent et publient des vidéos courtes de bout en bout : recherche, script, voix, 3D, montage, rendu, contrôle et mise en ligne. La chaîne <a class="channel" href="https://www.youtube.com/@UraStories">YouTube</a> est monétisée.',
       stats: [
-        ['40 M', 'de vues en 30 jours sur TikTok et YouTube'],
+        ['40 M', 'de vues en 30 jours sur <a class="channel" href="https://www.tiktok.com/@fanal">TikTok</a> et <a class="channel" href="https://www.youtube.com/@UraStories">YouTube</a>'],
         ['3', 'fournisseurs d’IA orchestrés : Anthropic, OpenAI, Google'],
       ],
       built: [

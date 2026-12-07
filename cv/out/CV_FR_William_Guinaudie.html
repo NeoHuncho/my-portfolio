@@ -50,14 +50,17 @@ h1 .dot { color: var(--accent); }
 .photo { width: 29mm; height: 30mm; object-fit: cover; object-position: 50% 23%; border-radius: 2mm; display: block; }
 
 /* Swiss personal details, in three columns, with the QR code to the site */
-.facts { display: grid; grid-template-columns: 1fr 1.08fr 1.12fr 40mm; column-gap: 5mm; border-top: 0.6pt solid var(--ink); border-bottom: 0.5pt solid var(--line); padding: 2.6mm 0 2.4mm; }
+.facts { display: grid; grid-template-columns: 0.9fr 1.05fr 1.25fr auto; column-gap: 6mm; border-top: 0.6pt solid var(--ink); border-bottom: 0.5pt solid var(--line); padding: 2.6mm 0 2.4mm; }
 .facts .cols { display: contents; }
 .facts .col { display: grid; row-gap: 1.3mm; align-content: start; }
 .facts dt { font-size: 5.9pt; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); line-height: 1.2; }
 .facts dd { font-size: 8.2pt; color: var(--ink); line-height: 1.3; white-space: nowrap; }
-.qr { display: grid; grid-template-columns: 15mm 1fr; gap: 2.4mm; align-items: center; border-left: 0.5pt solid var(--line); padding-left: 3.5mm; }
+.qr { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2mm; border-left: 0.5pt solid var(--line); padding-left: 5mm; }
 .qr svg { width: 15mm; height: 15mm; display: block; }
-.qr p { font-size: 6.6pt; line-height: 1.35; color: var(--muted); }
+.qr span { font-family: 'Geist Mono', monospace; font-size: 5.6pt; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-ink); white-space: nowrap; }
+.qr:hover { text-decoration: none; }
+/* Links to the Shorts Studio channels */
+a.channel { color: var(--accent-ink); }
 
 /* Section headings: numbered mono eyebrows, as on the site */
 section { margin-top: 4.2mm; }
@@ -155,7 +158,7 @@ ul.ai li::before { content: ''; position: absolute; left: 0.4mm; top: 0.48em; wi
   <dl class="facts">
     <div class="col"><div><dt>Lieu</dt><dd>Lausanne, Suisse</dd></div><div><dt>Nationalité</dt><dd>Française et britannique</dd></div><div><dt>Permis</dt><dd>Permis B (UE/AELE)</dd></div></div><div class="col"><div><dt>Téléphone</dt><dd><a href="tel:+41782101812">+41 78 210 18 12</a></dd></div><div><dt>E-mail</dt><dd><a href="mailto:william.guinaudie@gmail.com">william.guinaudie@gmail.com</a></dd></div><div><dt>Langues</dt><dd>Français, anglais natifs · allemand A2</dd></div></div><div class="col"><div><dt>Portfolio</dt><dd><a href="https://www.williamguinaudie.com/?lang=fr">williamguinaudie.com</a></dd></div><div><dt>GitHub</dt><dd><a href="https://github.com/NeoHuncho">github.com/NeoHuncho</a></dd></div><div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/william-g-178156180/">linkedin.com/in/william-g-178156180</a></dd></div></div>
     <a class="qr" href="https://www.williamguinaudie.com/?lang=fr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" shape-rendering="crispEdges"><path stroke="#141416" d="M0 0.5h7m1 0h1m4 0h1m2 0h5m1 0h7M0 1.5h1m5 0h1m1 0h2m2 0h2m2 0h1m1 0h1m3 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m3 0h1m2 0h1m2 0h1m2 0h1m2 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m2 0h1m1 0h2m1 0h4m1 0h1m2 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m2 0h4m1 0h1m1 0h1m2 0h2m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h1m1 0h2m4 0h3M0 8.5h1m1 0h2m1 0h3m1 0h3m3 0h6m1 0h1m2 0h1m1 0h2M2 9.5h1m1 0h1m2 0h1m1 0h1m2 0h3m1 0h1m2 0h2m1 0h3m3 0h1M1 10.5h2m1 0h3m1 0h1m1 0h1m5 0h3m2 0h1m1 0h2m1 0h2M0 11.5h1m4 0h1m1 0h1m2 0h6m2 0h1m1 0h2m1 0h2m3 0h1M3 12.5h2m1 0h5m1 0h3m1 0h2m7 0h2M2 13.5h2m3 0h1m3 0h1m2 0h2m1 0h1m1 0h1m2 0h2m2 0h3M2 14.5h1m1 0h5m1 0h2m2 0h1m3 0h3m2 0h2m1 0h3M0 15.5h2m1 0h1m3 0h1m2 0h1m1 0h1m3 0h1m1 0h1m1 0h1m2 0h2m2 0h1M1 16.5h1m1 0h1m2 0h1m2 0h1m1 0h3m1 0h1m2 0h4m2 0h2m1 0h1M1 17.5h1m1 0h3m2 0h3m2 0h5m2 0h1m2 0h1m1 0h3M0 18.5h1m1 0h1m2 0h4m3 0h2m1 0h2m1 0h1m1 0h1m1 0h2m2 0h1M2 19.5h1m1 0h1m6 0h1m2 0h1m1 0h3m1 0h1m5 0h1M1 20.5h1m2 0h1m1 0h1m1 0h2m1 0h3m1 0h12M8 21.5h1m4 0h1m2 0h1m1 0h1m1 0h1m3 0h5M0 22.5h7m1 0h1m4 0h1m2 0h5m1 0h1m1 0h2m1 0h1M0 23.5h1m5 0h1m1 0h1m2 0h2m2 0h1m2 0h1m1 0h1m3 0h2m1 0h2M0 24.5h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h1m2 0h2m1 0h5m1 0h3M0 25.5h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h3m2 0h3m2 0h2m2 0h1M0 26.5h1m1 0h3m1 0h1m1 0h1m4 0h2m2 0h4m2 0h1m2 0h1m1 0h1M0 27.5h1m5 0h1m3 0h1m1 0h1m5 0h1m1 0h1m1 0h2m1 0h1m1 0h1M0 28.5h7m1 0h2m2 0h1m1 0h1m3 0h3m4 0h1m1 0h1"/></svg>
-<p>La version interactive, avec une version jouable de mon radar d’agents sur Pomi.</p></a>
+<span>Portfolio interactif</span></a>
   </dl>
 
 
@@ -172,8 +175,8 @@ ul.ai li::before { content: ''; position: absolute; left: 0.4mm; top: 0.48em; wi
     <div class="node now"></div>
     <div class="what">
       <h3><span class="company">Shorts Studio</span><span class="role">Fondateur · développeur IA</span></h3>
-      <p class="summary">Des agents IA qui produisent et publient des vidéos courtes de bout en bout : recherche, script, voix, 3D, montage, rendu, contrôle et mise en ligne. Sa chaîne YouTube est monétisée.</p>
-      <dl class="stats"><div><dt>40 M</dt><dd>de vues en 30 jours sur TikTok et YouTube</dd></div><div><dt>3</dt><dd>fournisseurs d’IA orchestrés : Anthropic, OpenAI, Google</dd></div></dl>
+      <p class="summary">Des agents IA qui produisent et publient des vidéos courtes de bout en bout : recherche, script, voix, 3D, montage, rendu, contrôle et mise en ligne. La chaîne <a class="channel" href="https://www.youtube.com/@UraStories">YouTube</a> est monétisée.</p>
+      <dl class="stats"><div><dt>40 M</dt><dd>de vues en 30 jours sur <a class="channel" href="https://www.tiktok.com/@fanal">TikTok</a> et <a class="channel" href="https://www.youtube.com/@UraStories">YouTube</a></dd></div><div><dt>3</dt><dd>fournisseurs d’IA orchestrés : Anthropic, OpenAI, Google</dd></div></dl>
       <h4>Ce que j’ai construit</h4>
       <ul class="built"><li><b>Orchestration multi-modèles :</b> chaque étape tourne sur le modèle et le niveau de raisonnement les plus efficaces pour leur coût (Claude, GPT, Gemini), choisis d’après des benchmarks publics et les miens.</li><li><b>Maîtrise des coûts :</b> estimation avant chaque job, coûts suivis par étape et par vidéo, prévisions de production, et répartition du travail entre fournisseurs pour tirer le maximum de chaque abonnement.</li><li><b>Evals et relecture croisée :</b> contrôles automatiques sur chaque rendu, et des modèles de fournisseurs différents relisent le travail des autres. Mes notes et mes refus deviennent des règles.</li><li><b>Tourne seul :</b> publication programmée sur TikTok et YouTube, nettoyage et sauvegardes.</li></ul>
       

@@ -1,5 +1,5 @@
 // The designed CV: two A4 pages in the site's look, with the photo and a QR code
-// to the site. For direct applications and the site's download button.
+// to the interactive portfolio. For direct applications and the site's download button.
 // render(t) → HTML. The job-search repo imports this too, so tailored CVs look
 // exactly like this one.
 
@@ -124,14 +124,17 @@ h1 .dot { color: var(--accent); }
 .photo { width: 29mm; height: 30mm; object-fit: cover; object-position: 50% 23%; border-radius: 2mm; display: block; }
 
 /* Swiss personal details, in three columns, with the QR code to the site */
-.facts { display: grid; grid-template-columns: 1fr 1.08fr 1.12fr 40mm; column-gap: 5mm; border-top: 0.6pt solid var(--ink); border-bottom: 0.5pt solid var(--line); padding: 2.6mm 0 2.4mm; }
+.facts { display: grid; grid-template-columns: 0.9fr 1.05fr 1.25fr auto; column-gap: 6mm; border-top: 0.6pt solid var(--ink); border-bottom: 0.5pt solid var(--line); padding: 2.6mm 0 2.4mm; }
 .facts .cols { display: contents; }
 .facts .col { display: grid; row-gap: 1.3mm; align-content: start; }
 .facts dt { font-size: 5.9pt; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); line-height: 1.2; }
 .facts dd { font-size: 8.2pt; color: var(--ink); line-height: 1.3; white-space: nowrap; }
-.qr { display: grid; grid-template-columns: 15mm 1fr; gap: 2.4mm; align-items: center; border-left: 0.5pt solid var(--line); padding-left: 3.5mm; }
+.qr { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2mm; border-left: 0.5pt solid var(--line); padding-left: 5mm; }
 .qr svg { width: 15mm; height: 15mm; display: block; }
-.qr p { font-size: 6.6pt; line-height: 1.35; color: var(--muted); }
+.qr span { font-family: 'Geist Mono', monospace; font-size: 5.6pt; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-ink); white-space: nowrap; }
+.qr:hover { text-decoration: none; }
+/* Links to the Shorts Studio channels */
+a.channel { color: var(--accent-ink); }
 
 /* Section headings: numbered mono eyebrows, as on the site */
 section { margin-top: 4.2mm; }
@@ -239,7 +242,7 @@ ul.ai li::before { content: ''; position: absolute; left: 0.4mm; top: 0.48em; wi
             .join('')}</div>`
       )
       .join('')}
-    <a class="qr" href="${t.site}">${qr(t.lang)}<p>${t.qrCaption}</p></a>
+    <a class="qr" href="${t.site}">${qr(t.lang)}<span>${t.qrLabel}</span></a>
   </dl>
 
 
