@@ -4,19 +4,19 @@ import Footer from '@components/Footer';
 import HeroSection from '@sections/hero/HeroSection';
 
 const ExperienceSection = dynamic(() => import('@sections/experience/ExperienceSection'));
-const BoardSection = dynamic(() => import('@sections/board/BoardSection'));
+const ShortsStudioSection = dynamic(() => import('@sections/shorts/ShortsStudioSection'));
 const SideProjectsSection = dynamic(() => import('@sections/sideProjects/SideProjectsSection'));
 
 const description =
-  'William Guinaudie, full-stack engineer in Lausanne. I build software with AI agents, and the setup that lets them work well in a real codebase.';
+  'William Guinaudie, Forward Deployed Engineer in Lausanne. Full-stack engineer building products with AI agents, and agent systems that run in production.';
 
 export default function Home() {
   return (
     <>
       <Head>
-        <title>William Guinaudie · Full-stack Engineer</title>
+        <title>William Guinaudie · Forward Deployed Engineer</title>
         <meta name="description" content={description} />
-        <meta property="og:title" content="William Guinaudie · Full-stack Engineer" />
+        <meta property="og:title" content="William Guinaudie · Forward Deployed Engineer" />
         <meta property="og:description" content={description} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.williamguinaudie.com/" />
@@ -32,8 +32,8 @@ export default function Home() {
         <meta name="twitter:image" content="https://www.williamguinaudie.com/og-desk-1.jpg" />
       </Head>
       <HeroSection />
+      <ShortsStudioSection />
       <ExperienceSection />
-      <BoardSection />
       <SideProjectsSection />
       <Footer />
     </>

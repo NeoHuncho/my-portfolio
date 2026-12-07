@@ -96,19 +96,24 @@ disagree, ask rather than guess.
 
 ### Titles
 
-- Full-stack always comes first. Hero title "Full-stack Engineer." / « Développeur full-stack. »;
-  page title and meta "Full-stack Engineer".
+- Since 2026-12-07 the site is positioned like the CVs: hero title "Forward Deployed Engineer."
+  in both languages (the job title stays in English in French, as French ads use it), set on two
+  lines, "Forward Deployed / Engineer."; page title and meta "Forward Deployed Engineer".
 - Never "AI Engineer" / « Développeur IA » as a job title, anywhere (site, CVs, forms). The footer
-  may say the owner is open to "full-stack and AI engineering roles in Switzerland" / « postes de
-  développeur full-stack ou IA ».
+  says the owner is open to "forward deployed and full-stack roles in Switzerland" / « postes de
+  Forward Deployed Engineer ou de développeur full-stack en Suisse ».
 - Join title parts with "·", never « et ».
 
 ### Hero copy
 
-- Subtitle: one sentence everywhere (site and meta description): "I build software with AI agents,
-  and the setup that lets them work well in a real codebase." / « Je développe avec des agents IA,
-  et l’outillage qui les rend fiables sur une vraie codebase. » No follow-up sentence or closing
-  claim, and don't propose one unless asked.
+- The left column stays light: byline, title, subtitle, the 40M stat, the facts line, two buttons.
+  Nothing else (the "More about me" tray left the page on 2026-12-07).
+- Subtitle, site and meta description: "Full-stack engineer. I build products with AI agents, and
+  agent systems that run in production." / « Développeur full-stack. Je construis des produits
+  avec des agents IA, et des systèmes d’agents qui tournent en production. » Don't add a closing
+  claim.
+- The stat under it: "40M views in 30 days", with "Shorts Studio, my AI video agents, on TikTok and
+  YouTube", linking down to the Shorts Studio section.
 - Facts line: Lausanne · Swiss B permit · English and French, both native.
 - Byline: the portrait and the name on one line, in Geist Sans (no mono uppercase eyebrow). The
   header shows the mark alone while the byline is on screen; once scrolled past, the name folds in
@@ -118,53 +123,51 @@ disagree, ask rather than guess.
 - Day shift: by day the owner makes the architecture decisions with the team. Agents extend his own
   thinking: they explore the code with him and draft plans he edits until they hold up. Say plainly
   that the agents draft the plans; the vibe is symbiosis, never occasional help ("where they help").
-- Claude Code + Codex is one object: a modded Claude Code is the main driver, with the Codex CLI
-  wired in to make full use of both subscriptions; each model takes the work it does best and checks
-  the other's. Not "custom tooling".
+- The middle object is labelled "Coding agents" / « Agents de code » (its 3D still shows the Claude
+  and Codex marks): a modded Claude Code is the main driver, with Codex and Antigravity wired in,
+  and OpenRouter for any other model; each takes the work it does best and checks the others'. Not
+  "custom tooling".
 - Night shift: overnight, agents triage feedback and errors, and only some are explorers (security
   issues, performance wins). In the morning, he decides.
 
+### Shorts Studio (replaced "How I work" on 2026-12-07)
+
+- Section 02, before the experience, as on the CVs: "Current project" / « Projet actuel », title "AI
+  agents that make and publish short videos." Facts come from `cv/content.mjs` (`flagship`): the
+  40M views in 30 days on TikTok and YouTube, 3 providers orchestrated (Anthropic, OpenAI, Google),
+  the monetised YouTube channel, and four short cards: multi-model orchestration, cost control,
+  evals and cross-review, feedback becoming rules. A pipeline card lights the steps (research →
+  upload) one after the other. Links to the TikTok (@fanal) and YouTube (@UraStories) channels.
+- The "How I work" board, its tickets and its practices were removed. Don't bring them back unless
+  asked.
+
 ### Experience
 
+- The detail card stays light: company, role, dates · full time · city, the summary, "What I built",
+  the six most central technologies (`STACK_SHOWN`), the visual and the AI notes. No metric tiles,
+  no sector in the meta line.
 - Specific "How I used AI" notes on Zenride and Apptitude, none on Cagette & Paprika. Never a
   generic "AI & workflow" bullet list.
 - Zenride's notes: early adoption (GitHub Copilot, then Claude Code), human in the loop, first
   custom AI rules, AI audits of the codebase.
-- Apptitude's notes are short readable sentences (one or two each), three of them: teaching agents
-  the codebase (guides in the repo; team feedback becomes rules, selectively, only when it changes
-  the next agent's work), several agents in parallel (a worktree per agent with its own local
-  environment, database copy included, for full-cycle work including QA), and the radar, which
-  names its domains (performance, security, bugs, code quality) and has a prominent button to the
-  board beside it. No "Experiments" note.
+- Apptitude (Mar 2026 – Oct 2026)'s notes are short readable sentences (one or two each), three of
+  them: teaching agents the codebase (guides in the repo; team feedback becomes rules, selectively,
+  only when it changes the next agent's work), several agents in parallel (a worktree per agent
+  with its own local environment, database copy included, for full-cycle work including QA), and
+  the radar, which names its domains (performance, security, bugs, code quality). No "Experiments"
+  note.
 - Apptitude's "built" list stays concrete and impressive (retirement planning across the Swiss
   pillars, the self-employed balance sheet, reports with PDF export). No animated e-card, no "quick
   actions".
 
-### Board ("How I work")
-
-- It must read at first glance. It replays Pomi's real radar: real issue and PR numbers with links,
-  a header with Pomi's logo linking to its GitHub issues. Made-up tickets carry the "Example" tag
-  (`illustrative: true`). Title and intro carry one idea each: "I decide what the agents build." /
-  « Je décide de ce que les agents construisent. », then "A replay of the board from Pomi, my side
-  project." / « Une reproduction du tableau de Pomi, mon projet perso. » No radar jargon or list of
-  sources up there: the board shows them.
-- Three columns read left to right as a flow, named without pronouns: "To decide" · "To review" ·
-  "Released" / « À décider » · « À relire » · « En production ». A decision card's face shows only
-  its id, source, title, one line and the Accept / Ask / Reject buttons (plus a dependency ticket's
-  version jump, and the visitor's question with the agent's reply once asked); today, the change,
-  the effort and the agent's open question live in the details drawer (Accept asks the question
-  too).
-- Practices, in this order, one short line each: Ownership (names VibeWise, which reasons through
-  the plan first, and Geoffrey Litt's explain-diff, which ends with a quiz on the PR), Feedback
-  loop, Scoring (effort and evidence), Retrospectives (Matt Pocock's retro skill, for going back
-  over past runs).
-- "Ask" means the owner asks the agent before deciding; the agent's own question is answered as part
-  of Accept.
-
-### Side projects and "More about me"
+### Side projects
 
 - Side-projects heading: the section label and the title, "Open-source projects I built." / « Des
   projets open source que j’ai développés. », with no intro line under it.
+- One row of small cards (`projectRow` in `config/sideProjects.ts`): Pomi, Vikunja Voice Assistant,
+  GameHub, Open source contributions, Second, Brawl Max. Six fit on one line on desktop; narrower
+  screens scroll it like a carousel. Pomi and GameHub open their full view (demo, frames) in a modal
+  dialog; every other card is a link (`href`), so no card does nothing.
 - Pomi copy never calls AI "optional". Pomi has no website: link to its GitHub releases. In the Pomi
   demo, intentions are life areas (Work, Side projects, Learning, Personal, Admin), never project
   names, task-level labels or vague words like "Focus"; the composer reads "Tap to add a task", new
@@ -179,18 +182,29 @@ disagree, ask rather than guess.
   `scripts/game-embed/src/embed/embed.css`, also appended to the built
   `public/games/app/play-*.css`), open in light mode like GameHub's site (the portfolio's dark
   `color-scheme` must not leak in), are captioned "GameHub · desktop" / "GameHub · phone", and the
-  phone frame is as tall as the desktop frame.
-- "More about me" order (`EXTRAS` in `items.ts`, `SHELF` and `TRAY_ORDER` in `exhibitIds.ts`):
-  Homelab, Open source, Switzerland, EN · FR, then Automation, Walk and talk, Shortcuts (desk
+  phone frame is as tall as the desktop frame. They load only once GameHub's view is opened.
+
+### "More about me" (off the page since 2026-12-07)
+
+- The tray and the phone shelf were removed from the page: the owner felt they did not belong on
+  the front of the site. The 3D pieces and their stories are still in the code (`EXTRAS` in
+  `items.ts`, `SHELF` and `TRAY_ORDER` in `exhibitIds.ts`, `objects` in `translations.ts`) in case
+  they come back lower down; the rules below describe them as they were.
+- Order: Homelab, Open source, Switzerland, EN · FR, then Automation, Walk and talk, Shortcuts (desk
   only), Strategy games.
 - Walk and talk: a walking pad and dictation; he dictates much of what he writes, not only prompts.
   Modern and energetic, never a need.
 - Open source: he runs his own forks of several projects, tailored to his needs.
 - Homelab: a love of hardware in general. Only his side projects are self-hostable, never his work.
 - Switzerland: the flag on the mountain, with a light joke.
-- Strategy games: a deliberately ambiguous board (no chess, no named game) linking to GameHub, since
-  he designs his own games. Weighing trade-offs is fine; never "every trade-off".
-- No portrait piece on the desk, tray or shelf: the byline photo is enough.
+- Strategy games: a deliberately ambiguous board (no chess, no named game), since he designs his
+  own games. Weighing trade-offs is fine; never "every trade-off".
+- No portrait piece on the desk: the byline photo is enough.
+
+### Footer
+
+- One compact band: the invitation and the four links side by side, the small print under them. No
+  tall padding and no empty space under it.
 
 ### CVs
 
@@ -204,8 +218,7 @@ disagree, ask rather than guess.
 - Since 2026-12-06 both CVs are positioned for start-ups as a Forward Deployed Engineer: the
   designed CV is titled "Forward Deployed Engineer · Full-stack · AI agents" / « Forward Deployed
   Engineer · Full-stack · Agents IA » (the job title stays in English in French, as French ads
-  use it), with a profile paragraph instead of the hero line. The site's titles stay full-stack
-  until the site is reworked.
+  use it), with a profile paragraph instead of the hero line. The site follows since 2026-12-07.
 - Shorts Studio leads both CVs as `flagship` in `cv/content.mjs` ("Current project", before the
   experience). Its facts come from the private `../shorts-studio` repo; the 40 million views in 30
   days on TikTok and YouTube is the owner's figure. Never list unbuilt features as built.
@@ -221,24 +234,24 @@ disagree, ask rather than guess.
 - On the French side, French comes first: the FR flag on the left of the bilingual bubbles (3D and
   the `-fr` stills), « FR · EN », « française et britannique », « en français qu’en anglais ». Same
   on the French CV (nationality, languages).
-- No English words in French titles; avoid « ingénieur ».
+- No English words in French titles (the one exception is the job title "Forward Deployed
+  Engineer"); avoid « ingénieur ».
 - French must fit like the English: the subtitle in three lines and the facts line in one at desktop
   width. Measure in the browser before changing them, and update `TITLE_EMS` in `HeroSection.tsx`
-  when the title changes (it sizes each language's title to fill its column on one line).
+  when the title changes (it sizes each language's title so its longer line fills the column).
 - Watch for double meanings: « avoir les bons plans » reads as "getting good deals".
 
-## Hero: desk, tray and phone
+## Hero: desk and phone
 
 ### Desktop and tablet
 
-- The desk opens on the trio alone (the Day shift laptop, Claude Code + Codex, the Night shift
-  board), camera close, each with a clickable label (step name and headline). The labels show only
-  while the desk holds the trio alone: hidden once anything is added, back after "Tidy up".
+- The desk holds the trio alone (the Day shift laptop, the coding agents, the Night shift board),
+  camera close, each with a clickable label (step name and headline).
 - On big or zoomed-out screens the desk keeps to a centred stage, wider than the `max-w-7xl` text
   column but never the whole display. An animated force field runs on the stage edges and lights up
   and ripples when objects come close or touch it; pieces land clear of its glow.
-- The trio's drop-in must feel 60 fps: the tray's live 3D waits until the trio has landed, and the
-  scene draws two hidden frames before physics starts.
+- The trio's drop-in must feel 60 fps: the scene draws two hidden frames before physics
+  starts.
 - Day shift is a laptop, lid open, with three clearly framed windows (Architecture, Team sync,
   Review): no screen switching, no person drawn. Dropping it on the agents shows no "merged"
   message.
@@ -249,37 +262,20 @@ disagree, ask rather than guess.
   a plan", "Ready for you") with a small spinner and progress bar; a source lights up with a sweep
   while it is scanned; at 06:00 the Morning lane glows. It opens mid-night (`NIGHT_OPENS`) so it is
   never empty, and its stage still is frozen at that moment.
-- "More about me" tray, under the CTAs: the real 3D pieces. Each starts facing the viewer (angle 0),
-  in its still and once live, then starts its slow turn 0.7 s after the one before (`thumbDelay`).
-  Hovering a piece turns it to face the viewer and stops it there with a gentle bob, and shows the
-  shut hatch at its landing spot. A click opens the hatch with light, small smoke venting on all
-  sides a little longer than the opening, pushes any piece in the way smoothly aside, then the piece
-  rises with its story card beside it.
-- Pushed pieces take the shortest slide out of the way: a short slide a little past the text's edge
-  beats a long trip across the desk, and no piece's middle ends under the text.
-- "Tidy up" sits left of "Add everything", and neither button ever moves.
-- Strategy board: a stepped 5×5 square board rising to a gold gem; two sides (orange, blue) hop from
-  banners on opposite corners, claim tiles and flip back to stone between matches. No honeycomb. It
-  leans towards the viewer in the tray and on the phone shelf.
-- Shortcut keycap: small, leaning towards the viewer (top and "/" visible). Desk only.
+- The tray, "Tidy up" / "Add everything", the strategy board and the shortcut keycap rules went
+  with the tray (see "More about me" above): the pieces are no longer offered on the desk.
 
 ### Phones (under 640 px)
 
 - A much more condensed page: far less text and scrolling, horizontal swipes (`SwipeRow`) for
   parallel items, secondary detail folded or hidden on phones only. Sections are clearly divided (a
   divider with a short orange stroke, more space). Desk objects are big enough to tap.
-- No "How I work" heading or tabs in the hero (in the nav, "How I work" means the board). The intro
-  flows into one turntable holding the trio, a sun → Claude → moon timeline, the caption, the CTAs,
-  then a horizontal "More about me" shelf, which opens on its first piece, the homelab.
+- No heading or tabs in the hero. The intro flows into one turntable holding the trio, a sun →
+  Claude → moon timeline, the caption, then the CTAs. No "More about me" shelf.
 - Turntable: any flick (over about 150 px/s) goes to the next piece, and a long drag follows the
   finger past one piece. Side taps bring a side piece round; a tap on the front piece does nothing.
   Only the stage's own lost pointer capture counts as a release (a child's bubbled
   `lostpointercapture` caused stuck swipes).
-- Shelf: pieces start facing front and turn in a stagger (`shelfDelay`, shared `shelfPhase`). A
-  tapped piece spins, then settles facing the viewer with a gentle sway, in place: it never takes
-  over the stage. Cards share one height, with a one-line title and subtitle (the text shrinks to
-  fit).
-- The 3D is already drawn before it scrolls in.
 
 ### Stills and link preview
 

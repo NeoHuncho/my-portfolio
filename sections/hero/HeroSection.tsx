@@ -1,4 +1,4 @@
-import { type CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type CSSProperties, useCallback, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import {
@@ -9,8 +9,9 @@ import {
   FiMapPin,
   FiSmartphone,
 } from 'react-icons/fi';
+import { SiTiktok, SiYoutube } from 'react-icons/si';
 import { useInView } from 'react-intersection-observer';
-import { gamehubId, heroNameId, links, sectionIds } from '@config/links';
+import { heroNameId, links, sectionIds } from '@config/links';
 import { useLanguage } from '@hooks/useLanguage';
 import { useMediaQuery } from '@hooks/useMediaQuery';
 import { usePrefersReducedMotion } from '@hooks/usePrefersReducedMotion';
@@ -21,13 +22,12 @@ import avatar from '@public/assets/about/profile-avatar.webp';
 import photo from '@public/assets/about/profile.webp';
 import DeskCallout from './DeskCallout';
 import DeskLabels from './DeskLabels';
-import DeskTray from './DeskTray';
 import PhoneHero from './phone/PhoneHero';
 import PhotoLightbox from './PhotoLightbox';
-import { EXTRAS, type ExtraId, type InfoId, uidOf } from './playground/items';
+import { type ExtraId, type InfoId } from './playground/items';
 import { type Anchor, type DeskLabel } from './playground/Playground';
 import PlaygroundFallback from './PlaygroundFallback';
-import { probeGraphics, SETTINGS, useQuality } from './quality';
+import { probeGraphics } from './quality';
 import { useDeviceTilt } from './useDeviceTilt';
 import type { Locale } from '@config/translations';
 
@@ -35,19 +35,17 @@ import type { Locale } from '@config/translations';
  * How wide each language's title is at 1em, with a little room to spare: the
  * title is sized to fill its column on one line, up to the usual cap.
  */
-const TITLE_EMS: Record<Locale, number> = { en: 8.4, fr: 9.95 };
+const TITLE_EMS: Record<Locale, number> = { en: 8.4, fr: 8.4 };
 /** Where I am, my permit, my languages: in the order of `strings.hero.facts`. */
 const factIcons = [FiMapPin, FiCheckCircle, FiGlobe];
 
+/** The desk holds the trio alone: the "More about me" pieces are no longer offered. */
+const NO_EXTRAS: ExtraId[] = [];
 const loadPlayground = () => import('./playground/Playground');
 /** Room the hints take at the bottom of the desk: labels and story cards keep above them. */
 const BOTTOM_INSET = 56;
-/** A piece added from the tray comes up once the hatch has vented and cleared its spot: its story fades in as it arrives. */
-const RISE_CARD_DELAY = 900;
 /** The fixed header's height, and a little air under it, on wide screens where the desk runs under it. */
 const HEADER_CLEARANCE = 76;
-/** About how long how I work takes to drop in and settle. */
-const TRAY_AFTER_MS = 1600;
 const Playground = dynamic(loadPlayground, { ssr: false });
 
 /**
@@ -80,68 +78,15 @@ export default function HeroSection() {
   // On screen, for the 3D to draw: a strip left under the header (or just below it, as when a
   // link scrolls to the next section) does not count, and the whole desk stops drawing.
   const { ref, inView } = useInView({ initialInView: true, rootMargin: '-120px 0px 0px 0px' });
-  const quality = useQuality();
 
   const [webgl, setWebgl] = useState<boolean | null>(null);
   const [loaded, setLoaded] = useState(false);
-  // Coming up from the tray, the piece arrives before its story does.
-  const [selection, setSelection] = useState<{
-    info: InfoId;
-    uid: string;
-    rising?: boolean;
-  } | null>(null);
+  const [selection, setSelection] = useState<{ info: InfoId; uid: string } | null>(null);
   // Off on every visit: the robot only drives after the pointer once asked to.
   const [robotFollow, setRobotFollow] = useState(false);
   const toggleRobotFollow = useCallback(() => setRobotFollow((on) => !on), []);
   const [photoOpen, setPhotoOpen] = useState(false);
   const closePhoto = useCallback(() => setPhotoOpen(false), []);
-
-  // The desk opens on how I work alone; the rest of me waits in the tray until asked for.
-  const [extras, setExtras] = useState<ExtraId[]>([]);
-  const [preview, setPreview] = useState<ExtraId | null>(null);
-  const [trayHover, setTrayHover] = useState(false);
-  const [deskKey, setDeskKey] = useState(0);
-  const [spotlight, setSpotlight] = useState<{ uid: string; info: InfoId; at: number } | null>(
-    null
-  );
-  const trayTimer = useRef<number | undefined>(undefined);
-  // Touch screens have no keyboard to press the search key with.
-  const offered = useMemo(() => EXTRAS.filter((id) => wide || id !== 'keys'), [wide]);
-  // Leaving the tray, the desk waits a moment before closing back in, so passing over it never jolts it.
-  const onTrayHover = useCallback((hover: boolean) => {
-    window.clearTimeout(trayTimer.current);
-    if (hover) {
-      setTrayHover(true);
-    } else {
-      trayTimer.current = window.setTimeout(() => setTrayHover(false), 600);
-    }
-  }, []);
-  useEffect(() => () => window.clearTimeout(trayTimer.current), []);
-  const addExtra = useCallback(
-    (id: ExtraId) => {
-      const uid = uidOf(id);
-      if (extras.includes(id)) {
-        // Already there: it hops to show where.
-        setSpotlight({ uid, info: id, at: performance.now() });
-      } else {
-        setExtras((current) => [...current, id]);
-      }
-      setPreview(null);
-      setSelection({ info: id, uid, rising: !extras.includes(id) });
-    },
-    [extras]
-  );
-  const addAll = useCallback(() => {
-    setExtras((current) => [...current, ...offered.filter((id) => !current.includes(id))]);
-    setPreview(null);
-    setSelection(null);
-  }, [offered]);
-  const tidy = useCallback(() => {
-    setExtras([]);
-    setPreview(null);
-    setSelection(null);
-    setDeskKey((key) => key + 1);
-  }, []);
 
   useEffect(() => {
     setWebgl(probeGraphics().webgl);
@@ -152,28 +97,6 @@ export default function HeroSection() {
   const mount = useIdleMount(canRender);
   const tilt = useDeviceTilt(coarse && canRender);
   const onReady = useCallback(() => setLoaded(true), []);
-  // The tray's own 3D starts once how I work has landed: building it mid-fall drops frames.
-  // Tidying up drops it in again, so until the tray is up, each new drop starts the wait over.
-  const [settled, setSettled] = useState(false);
-  useEffect(() => {
-    if (!loaded || settled) {
-      return undefined;
-    }
-    let idle = 0;
-    const id = window.setTimeout(() => {
-      if ('requestIdleCallback' in window) {
-        idle = window.requestIdleCallback(() => setSettled(true), { timeout: 1000 });
-      } else {
-        setSettled(true);
-      }
-    }, TRAY_AFTER_MS);
-    return () => {
-      window.clearTimeout(id);
-      if (idle && 'cancelIdleCallback' in window) {
-        window.cancelIdleCallback(idle);
-      }
-    };
-  }, [loaded, settled, deskKey]);
   const onSelect = useCallback(
     (info: InfoId, uid: string) =>
       setSelection((current) => (current?.uid === uid ? current : { info, uid })),
@@ -236,11 +159,9 @@ export default function HeroSection() {
   }, [open]);
 
   const selected = selection ? strings.hero.objects[selection.info] : null;
-  // Two stories lead further down the page.
-  const storyLinks: Partial<Record<InfoId, { label: string; href: string }>> = {
-    night: { label: strings.hero.nightShiftLink, href: `#${sectionIds.board}` },
-    strategy: { label: strings.hero.strategyLink, href: `#${gamehubId}` },
-  };
+  // The title breaks before its last word: "Forward Deployed / Engineer."
+  const titleBreak = strings.hero.role.lastIndexOf(' ');
+  const { stat } = strings.hero;
   const showFallback = roomy && (webgl === false || reducedMotion);
 
   const actions = (
@@ -308,15 +229,40 @@ export default function HeroSection() {
             )}
             <h1
               style={{ '--title-em': TITLE_EMS[locale] } as CSSProperties}
-              className="mt-3 whitespace-nowrap text-[length:min(2.75rem,calc((100vw_-_2rem)_/_var(--title-em)))] font-semibold leading-none tracking-tight sm:mt-4 sm:text-[length:min(3.75rem,calc(min(36rem,100vw_-_3rem)_/_var(--title-em)))] lg:text-[length:min(4.5rem,calc(36rem_/_var(--title-em)))]"
+              className="mt-3 whitespace-nowrap text-[length:min(2.75rem,calc((100vw_-_2rem)_/_var(--title-em)))] font-semibold leading-[1.02] tracking-tight sm:mt-4 sm:text-[length:min(3.75rem,calc(min(36rem,100vw_-_3rem)_/_var(--title-em)))] lg:text-[length:min(4.5rem,calc(36rem_/_var(--title-em)))]"
             >
-              {strings.hero.role}
+              {strings.hero.role.slice(0, titleBreak)}
+              <br />
+              {strings.hero.role.slice(titleBreak + 1)}
               <span className="text-accent">.</span>
             </h1>
             <p className="mt-4 text-pretty text-base text-muted sm:mt-5 sm:text-xl">
               {strings.hero.tagline}
             </p>
-            {/* What a recruiter checks first, in plain text rather than behind the tray. */}
+            {/* My best number, leading down to the project behind it. */}
+            <a
+              href={`#${sectionIds.shorts}`}
+              className="group mt-5 flex w-fit items-center gap-3.5 rounded-2xl border border-accent/30 bg-accent-soft py-2.5 pl-4 pr-5 transition hover:border-accent/60 sm:mt-6 lg:pointer-events-auto"
+            >
+              <span className="text-3xl font-semibold tracking-tight text-accent sm:text-4xl">
+                {stat.value}
+              </span>
+              <span className="min-w-0 leading-tight">
+                <span className="flex items-center gap-2 text-sm font-medium text-ink sm:text-base">
+                  {stat.label}
+                  <SiTiktok aria-hidden className="size-3.5 text-muted" />
+                  <SiYoutube aria-hidden className="size-4 text-muted" />
+                </span>
+                <span className="mt-0.5 block text-xs text-muted sm:text-[13px]">
+                  {stat.source}
+                </span>
+              </span>
+              <FiArrowDown
+                aria-hidden
+                className="shrink-0 text-muted transition group-hover:translate-y-0.5 group-hover:text-accent"
+              />
+            </a>
+            {/* What a recruiter checks first, in plain text. */}
             <ul className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted sm:mt-4">
               {strings.hero.facts.map((fact, index) => {
                 const Icon = factIcons[index % factIcons.length];
@@ -331,23 +277,6 @@ export default function HeroSection() {
             {/* Phones: how I work comes first, on its turntable, then the buttons. */}
             <PhoneHero>{actions}</PhoneHero>
             <div className="max-sm:hidden">{actions}</div>
-            {/* Phones have their own shelf; from sm up, the rest of me waits here, beside the desk. */}
-            <div className="mt-10 max-w-[35rem] max-sm:hidden lg:pointer-events-auto">
-              <DeskTray
-                ids={offered}
-                added={extras}
-                strings={strings.hero.more}
-                stories={strings.hero.objects}
-                still={showFallback}
-                live={canRender && settled && SETTINGS.tray[quality].live}
-                active={inView}
-                onPreview={setPreview}
-                onHover={onTrayHover}
-                onAdd={addExtra}
-                onAddAll={addAll}
-                onTidy={tidy}
-              />
-            </div>
           </div>
         </div>
       </div>
@@ -371,17 +300,17 @@ export default function HeroSection() {
             )}
           >
             <Playground
-              deskKey={deskKey}
+              deskKey={0}
               active={inView}
               coarse={coarse}
               biasRight={wide}
               freeLeft={freeLeft}
               freeTop={freeTop}
-              extras={extras}
-              preview={preview}
-              open={trayHover || preview !== null}
+              extras={NO_EXTRAS}
+              preview={null}
+              open={false}
               onLabels={onLabels}
-              spotlight={spotlight}
+              spotlight={null}
               onSelect={onSelect}
               onMiss={closeInfo}
               robotFollow={robotFollow}
@@ -401,14 +330,14 @@ export default function HeroSection() {
             headline={strings.hero.trio.headline}
             hidden={selection?.uid ?? null}
             bottomInset={BOTTOM_INSET}
-            off={extras.length > 0}
+            off={false}
             onPick={onSelect}
           />
         )}
         {canRender && selection && selected && (
           <DeskCallout
             selectionKey={selection.uid}
-            delay={selection.rising ? RISE_CARD_DELAY : 0}
+            delay={0}
             title={selected.title}
             body={selected.body}
             closeLabel={strings.hero.closeInfo}
@@ -423,7 +352,6 @@ export default function HeroSection() {
                   }
                 : undefined
             }
-            link={storyLinks[selection.info]}
             docked={false}
             // Clear of the fixed header on wide screens, where the desk runs under it.
             topInset={wide ? HEADER_CLEARANCE : 12}

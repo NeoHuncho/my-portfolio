@@ -7,8 +7,8 @@ import { useLanguage } from '@hooks/useLanguage';
 import { cx } from '@lib/cx';
 
 const navItems = [
+  { id: sectionIds.shorts, key: 'shorts' },
   { id: sectionIds.experience, key: 'experience' },
-  { id: sectionIds.board, key: 'board' },
   { id: sectionIds.sideProjects, key: 'sideProjects' },
 ] as const;
 

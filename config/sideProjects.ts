@@ -4,14 +4,14 @@ import { type LocalizedString } from './types';
 export type Callout = {
   title: LocalizedString;
   body: LocalizedString;
-  /** Points up to the "How I work" board, which mocks this workflow. */
-  linkToBoard?: boolean;
 };
 
 export type FeaturedProject = {
   id: 'pomi' | 'gamehub';
   name: string;
   tagline: LocalizedString;
+  /** On its card in the row, before the bigger view opens. */
+  cover: string;
   description: LocalizedString;
   platforms: string[];
   stack: string[];
@@ -30,6 +30,8 @@ export type SmallProject = {
   /** GitHub stars, rounded down. */
   stars?: number;
   image: string;
+  /** Where its card in the row leads. */
+  href: string;
 };
 
 export const featuredProjects: FeaturedProject[] = [
@@ -56,15 +58,15 @@ export const featuredProjects: FeaturedProject[] = [
       'Playwright',
     ],
     github: 'https://github.com/Host-It-Labs/pomi',
+    cover: '/assets/side-projects/pomi-logo.webp',
     accent: '#5b9cff',
     callouts: [
       {
         title: { en: 'Built by scheduled agents', fr: 'Construit par des agents planifiés' },
         body: {
-          en: 'Pomi is built with the workflow from the board above: agents plan twice a day, I decide, and nothing merges until I understand it.',
-          fr: 'Pomi se construit avec le workflow du board au-dessus : des agents planifient deux fois par jour, je décide, et rien n’est mergé tant que je ne l’ai pas compris.',
+          en: 'Agents plan Pomi’s work twice a day, I decide what gets built, and nothing merges until I understand it.',
+          fr: 'Des agents planifient le travail sur Pomi deux fois par jour, je décide de ce qui est construit, et rien n’est mergé tant que je ne l’ai pas compris.',
         },
-        linkToBoard: true,
       },
     ],
   },
@@ -82,6 +84,7 @@ export const featuredProjects: FeaturedProject[] = [
     platforms: ['Web', 'Mobile', 'Docker'],
     stack: ['Next.js', 'React 19', 'three.js', 'Node', 'SQLite', 'SSE', 'Tailwind 4'],
     github: 'https://github.com/Host-It-Labs/gamehub',
+    cover: '/assets/side-projects/gamehub-nox.webp',
     accent: '#e2c08d',
     callouts: [
       {
@@ -112,6 +115,7 @@ export const smallProjects: SmallProject[] = [
     },
     github: 'https://github.com/NeoHuncho/vikunja-voice-assistant',
     stars: 60,
+    href: 'https://github.com/NeoHuncho/vikunja-voice-assistant',
     image: '/assets/projects/fullStackProjects/vikunjaHA.webp',
   },
   {
@@ -126,6 +130,8 @@ export const smallProjects: SmallProject[] = [
       'https://github.com/toeverything/AFFiNE',
       'https://github.com/home-assistant/brands',
     ],
+    // My merged pull requests in other people's projects.
+    href: 'https://github.com/search?q=author%3ANeoHuncho+is%3Apr+is%3Amerged+-user%3ANeoHuncho+-org%3AHost-It-Labs&type=pullrequests',
     image: '/assets/projects/fullStackProjects/openSource.webp',
   },
   {
@@ -136,6 +142,7 @@ export const smallProjects: SmallProject[] = [
       fr: 'Une seule recherche sur plusieurs sites de seconde main. Construite de bout en bout, jamais lancée.',
     },
     link: 'https://second-five.vercel.app/',
+    href: 'https://second-five.vercel.app/',
     github: 'https://github.com/NeoHuncho/second',
     archived: true,
     image: '/assets/projects/fullStackProjects/second.webp',
@@ -147,7 +154,19 @@ export const smallProjects: SmallProject[] = [
       en: 'A React Native companion app to help players improve, on Android and iOS.',
       fr: 'Une app compagnon React Native pour aider les joueurs à progresser, sur Android et iOS.',
     },
+    github: 'https://github.com/NeoHuncho/Brawl_Hub_frontend',
+    href: 'https://github.com/NeoHuncho/Brawl_Hub_frontend',
     archived: true,
     image: '/assets/projects/fullStackProjects/brawlMax.webp',
   },
+];
+
+/** The row of side projects, in order: the featured ones open a bigger view, the rest link out. */
+export const projectRow: Array<
+  { kind: 'featured'; project: FeaturedProject } | { kind: 'small'; project: SmallProject }
+> = [
+  { kind: 'featured', project: featuredProjects[0] },
+  { kind: 'small', project: smallProjects[0] },
+  { kind: 'featured', project: featuredProjects[1] },
+  ...smallProjects.slice(1).map((project) => ({ kind: 'small' as const, project })),
 ];

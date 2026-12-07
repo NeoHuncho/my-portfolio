@@ -5,8 +5,6 @@ export type ExperienceShot = { src: string; alt: string };
 export type AiNote = {
   title: LocalizedString;
   body: LocalizedString;
-  /** Points down to the "How I work" board, which mocks this. */
-  linkToBoard?: boolean;
 };
 
 export type Experience = {
@@ -21,12 +19,9 @@ export type Experience = {
   /** What the company does. */
   sector: LocalizedString;
   summary: LocalizedString;
-  metrics: Array<{ value: string; label: LocalizedString }>;
   built: LocalizedString[];
   /** How AI fitted into the work there, shown under the visuals. */
   ai?: AiNote[];
-  /** One line above the AI notes. */
-  aiLead?: LocalizedString;
   /** Most central to the work first. */
   stack: string[];
   shots: ExperienceShot[];
@@ -44,30 +39,13 @@ export const experiences: Experience[] = [
       fr: 'Développeur Full-stack',
     },
     from: { en: 'Mar 2026', fr: 'mars 2026' },
-    to: null,
+    to: { en: 'Oct 2026', fr: 'oct. 2026' },
     city: { en: 'Lausanne, Switzerland', fr: 'Lausanne, Suisse' },
     sector: { en: 'Digital agency', fr: 'Agence digitale' },
     summary: {
       en: 'Client projects, mainly a Swiss financial-planning platform used by wealth advisors, built front to back in an Nx monorepo by a team of two developers.',
       fr: 'Des projets clients, surtout une plateforme suisse de planification financière pour conseillers en patrimoine, du front au back dans un monorepo Nx, à deux développeurs.',
     },
-    metrics: [
-      {
-        value: 'LPP · 3a · 3b',
-        label: { en: 'Swiss retirement planning', fr: 'planification de la retraite' },
-      },
-      {
-        value: 'Agents',
-        label: {
-          en: 'guides and tooling I set up in the repo',
-          fr: 'guides et outillage mis en place dans le repo',
-        },
-      },
-      {
-        value: 'Front → back',
-        label: { en: 'Next.js, NestJS, PostgreSQL', fr: 'Next.js, NestJS, PostgreSQL' },
-      },
-    ],
     built: [
       {
         en: 'Retirement planning across the three Swiss pillars: LPP buy-back potential per pension plan, 3a and 3b withdrawals, and scenarios compared side by side.',
@@ -82,10 +60,6 @@ export const experiences: Experience[] = [
         fr: 'Des rapports avec vues enregistrées et export PDF, et des dashboards patrimoniaux jusqu’au taux d’endettement et au rendement net de chaque bien.',
       },
     ],
-    aiLead: {
-      en: 'Custom layers I added on top of Claude Code and Codex:',
-      fr: 'Des couches maison que j’ai ajoutées par-dessus Claude Code et Codex :',
-    },
     ai: [
       {
         title: {
@@ -110,7 +84,6 @@ export const experiences: Experience[] = [
           en: 'Scheduled agents check the codebase for performance, security, bugs and code quality, and bring each finding to one dashboard with a plan. I decide what gets done.',
           fr: 'Des agents planifiés passent la codebase en revue (performance, sécurité, bugs, qualité du code) et remontent chaque point dans un dashboard, avec un plan. Je décide de la suite.',
         },
-        linkToBoard: true,
       },
     ],
     stack: [
@@ -143,20 +116,6 @@ export const experiences: Experience[] = [
       en: 'Frontend and backend of a bike-leasing platform used by employees, employers, retailers and the fleet team.',
       fr: "Frontend et backend d'une plateforme de leasing de vélos utilisée par les salariés, les employeurs, les magasins et l'équipe flotte.",
     },
-    metrics: [
-      {
-        value: '3',
-        label: { en: 'modules owned', fr: 'modules en responsabilité' },
-      },
-      {
-        value: '#1',
-        label: {
-          en: 'of 9 devs for features shipped, H1 2025',
-          fr: 'sur 9 devs en features livrées, S1 2025',
-        },
-      },
-      { value: '4', label: { en: 'portals in one app', fr: 'portails dans une app' } },
-    ],
     built: [
       {
         en: 'A multi-portal web app: employee leasing, retailer checkout, contract management and fleet dashboards.',
@@ -232,11 +191,6 @@ export const experiences: Experience[] = [
       en: 'A grocery delivery start-up, acquired by Auchan Retail. I worked across the whole product, from the shop to the delivery rounds.',
       fr: "Une start-up de livraison de courses, rachetée par Auchan Retail. J'ai travaillé sur tout le produit, de la boutique aux tournées de livraison.",
     },
-    metrics: [
-      { value: '5', label: { en: 'products shipped', fr: 'produits livrés' } },
-      { value: 'iOS + Android', label: { en: 'mobile app', fr: 'app mobile' } },
-      { value: 'Auchan', label: { en: 'acquired by', fr: 'racheté par' } },
-    ],
     built: [
       {
         en: 'Ported the PHP shop to React and TypeScript, with new features and a better UX.',

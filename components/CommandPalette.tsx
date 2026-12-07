@@ -18,6 +18,7 @@ import {
   FiCode,
   FiCopy,
   FiDownload,
+  FiFilm,
   FiFolder,
   FiGitPullRequest,
   FiGithub,
@@ -29,7 +30,6 @@ import {
   FiMonitor,
   FiSearch,
   FiSmartphone,
-  FiTrello,
   FiX,
 } from 'react-icons/fi';
 import { experiences } from '@config/experience';
@@ -323,20 +323,20 @@ export default function CommandPalette() {
         perform: () => scrollToElement(document.getElementById(sectionIds.playground), smooth),
       },
       {
+        id: 'nav-shorts',
+        group: 'navigate',
+        label: nav.shorts,
+        keywords: 'shorts studio video vidéo tiktok youtube agents current project actuel',
+        Icon: FiFilm,
+        perform: () => scrollToElement(document.getElementById(sectionIds.shorts), smooth),
+      },
+      {
         id: 'nav-experience',
         group: 'navigate',
         label: nav.experience,
         keywords: 'experience expérience work jobs career carrière',
         Icon: FiBriefcase,
         perform: () => scrollToElement(document.getElementById(sectionIds.experience), smooth),
-      },
-      {
-        id: 'nav-board',
-        group: 'navigate',
-        label: nav.board,
-        keywords: 'board workflow agents tickets méthode process',
-        Icon: FiTrello,
-        perform: () => scrollToElement(document.getElementById(sectionIds.board), smooth),
       },
       {
         id: 'nav-side-projects',
@@ -427,10 +427,20 @@ export default function CommandPalette() {
         hint: project.hint,
         perform: () => {
           const section = document.getElementById(sectionIds.sideProjects);
-          const heading = Array.from(section?.querySelectorAll('h3, h4') ?? []).find(
+          // Pomi and GameHub open their bigger view; the rest are shown in the row.
+          const opener = section?.querySelector<HTMLElement>(
+            `[data-project-open="${project.key}"]`
+          );
+          if (opener) {
+            opener.click();
+            return;
+          }
+          const heading = Array.from(section?.querySelectorAll('h3') ?? []).find(
             (node) => node.textContent?.trim() === project.name
           );
-          scrollToElement(heading?.closest('article, li') ?? heading ?? section, smooth);
+          const card = heading?.closest('li');
+          card?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+          scrollToElement(card ?? section, smooth);
         },
       })),
       {

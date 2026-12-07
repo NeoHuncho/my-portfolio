@@ -1,13 +1,6 @@
 import { type KeyboardEvent, useRef, useState } from 'react';
 import Image from 'next/image';
-import {
-  FiArrowDown,
-  FiArrowUpRight,
-  FiChevronDown,
-  FiClock,
-  FiCpu,
-  FiMapPin,
-} from 'react-icons/fi';
+import { FiArrowUpRight, FiChevronDown, FiClock, FiCpu, FiMapPin } from 'react-icons/fi';
 import SectionHeading from '@components/SectionHeading';
 import SwipeRow from '@components/SwipeRow';
 import TechBadge from '@components/TechBadge';
@@ -18,6 +11,8 @@ import { cx } from '@lib/cx';
 import PlanningIllustration from './PlanningIllustration';
 
 const chronological = [...experiences].reverse();
+/** The most central technologies only: the full list is on the CV. */
+const STACK_SHOWN = 6;
 
 function period(experience: Experience, present: string, locale: 'en' | 'fr') {
   return `${experience.from[locale]} – ${experience.to ? experience.to[locale] : present}`;
@@ -73,7 +68,7 @@ function Shots({ experience, compact }: { experience: Experience; compact: boole
 }
 
 /** On phones the notes are cards side by side, one swipe apart, instead of one long box. */
-function AiNotes({ notes, lead }: { notes: AiNote[]; lead?: string }) {
+function AiNotes({ notes }: { notes: AiNote[] }) {
   const { strings, locale } = useLanguage();
   return (
     <div className="sm:rounded-xl sm:border sm:border-accent/30 sm:bg-accent-soft sm:p-4">
@@ -81,31 +76,15 @@ function AiNotes({ notes, lead }: { notes: AiNote[]; lead?: string }) {
         <FiCpu aria-hidden />
         {strings.experience.ai}
       </h4>
-      {lead && <p className="mt-2 text-[13px] text-ink/75">{lead}</p>}
       <SwipeRow
         label={strings.experience.ai}
         className="mt-2 sm:space-y-2"
         itemClassName="max-sm:rounded-xl max-sm:border max-sm:border-accent/30 max-sm:bg-accent-soft max-sm:p-3.5"
       >
         {notes.map((note) => (
-          // The note that has a working mock below carries a button to it, beside the text.
-          <div
-            key={note.title.en}
-            className={cx(note.linkToBoard && 'sm:flex sm:items-center sm:gap-4')}
-          >
-            <div className="min-w-0 flex-1">
-              <p className="text-sm font-medium text-ink">{note.title[locale]}</p>
-              <p className="mt-0.5 text-[13px] leading-snug text-ink/75">{note.body[locale]}</p>
-            </div>
-            {note.linkToBoard && (
-              <a
-                href={`#${sectionIds.board}`}
-                className="mt-2.5 inline-flex shrink-0 items-center gap-1.5 rounded-full bg-accent px-3.5 py-2 text-[13px] font-semibold text-bg shadow-lg shadow-accent/25 transition hover:-translate-y-0.5 hover:shadow-accent/40 sm:mt-0"
-              >
-                {strings.experience.seeBoard}
-                <FiArrowDown aria-hidden className="size-3.5" />
-              </a>
-            )}
+          <div key={note.title.en}>
+            <p className="text-sm font-medium text-ink">{note.title[locale]}</p>
+            <p className="mt-0.5 text-[13px] leading-snug text-ink/75">{note.body[locale]}</p>
           </div>
         ))}
       </SwipeRow>
@@ -289,31 +268,10 @@ export default function ExperienceSection() {
                 <FiMapPin aria-hidden />
                 {selected.city[locale]}
               </span>
-              <span aria-hidden>·</span>
-              <span>{selected.sector[locale]}</span>
             </p>
             <p className="mt-3 text-pretty text-sm text-muted sm:text-base">
               {selected.summary[locale]}
             </p>
-
-            <dl className="mt-4 grid grid-cols-3 gap-2 sm:mt-5 sm:gap-3">
-              {selected.metrics.map((metric) => (
-                <div
-                  key={metric.value}
-                  className="rounded-xl bg-surface-2 px-2.5 py-2 sm:px-3 sm:py-2.5"
-                >
-                  <dt className="sr-only">{metric.label[locale]}</dt>
-                  <dd>
-                    <span className="block text-base font-semibold tracking-tight sm:text-xl">
-                      {metric.value}
-                    </span>
-                    <span className="block text-[11px] leading-snug text-faint sm:text-xs">
-                      {metric.label[locale]}
-                    </span>
-                  </dd>
-                </div>
-              ))}
-            </dl>
 
             <Built items={selected.built} />
 
@@ -321,7 +279,7 @@ export default function ExperienceSection() {
               className="no-scrollbar mt-5 flex gap-1.5 max-sm:-mx-4 max-sm:overflow-x-auto max-sm:px-4 sm:flex-wrap"
               aria-label={t.stack}
             >
-              {selected.stack.map((tech) => (
+              {selected.stack.slice(0, STACK_SHOWN).map((tech) => (
                 <li key={tech} className="shrink-0">
                   <TechBadge name={tech} />
                 </li>
@@ -335,7 +293,7 @@ export default function ExperienceSection() {
             ) : (
               <PlanningIllustration note={t.confidential} />
             )}
-            {selected.ai && <AiNotes notes={selected.ai} lead={selected.aiLead?.[locale]} />}
+            {selected.ai && <AiNotes notes={selected.ai} />}
           </div>
         </div>
       </div>

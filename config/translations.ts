@@ -4,14 +4,11 @@ type ObjectInfo = { title: string; body: string };
 
 /** How I work, the hero's three pieces, from day to night. */
 type TrioId = 'ticket' | 'agents' | 'night';
-/** The rest of me, added to the desk from its tray; phones, with no keyboard, show all but the search key. */
-type ExtraId = 'mountain' | 'flags' | 'robot' | 'sport' | 'oss' | 'server' | 'keys' | 'strategy';
-type ShelfId = Exclude<ExtraId, 'keys'>;
 
 export type TranslationStrings = {
   nav: {
     playground: string;
-    board: string;
+    shorts: string;
     experience: string;
     sideProjects: string;
     menu: string;
@@ -26,16 +23,14 @@ export type TranslationStrings = {
     tagline: string;
     /** What a recruiter checks first: where I am, my permit, my languages. */
     facts: string[];
+    /** My best number, linking down to Shorts Studio. */
+    stat: { value: string; label: string; source: string };
     primaryCta: string;
     secondaryCta: string;
     closeInfo: string;
     /** The robot's callout: start and stop it driving after the pointer. */
     robotFollow: string;
     robotStop: string;
-    /** The night shift's callout: a link down to the "How I work" board. */
-    nightShiftLink: string;
-    /** The strategy games' callout: a link down to GameHub, where mine are. */
-    strategyLink: string;
     /** Phones: the desk follows the phone's tilt once switched on. */
     tiltOff: string;
     tiltOn: string;
@@ -54,17 +49,6 @@ export type TranslationStrings = {
       /** The turntable's hint, and its label for screen readers. */
       turnHint: string;
     };
-    /** The rest of me: the desk's tray of things to add, the phone's shelf. */
-    more: {
-      title: string;
-      addAll: string;
-      /** Takes everything added back off the desk. */
-      tidy: string;
-      /** Each piece's name and one line, on its chip. */
-      items: Record<ExtraId, ObjectInfo>;
-      /** Phones: short stories, under the shelf. */
-      caption: Record<ShelfId, string>;
-    };
     objects: Record<
       | 'ticket'
       | 'keys'
@@ -80,115 +64,6 @@ export type TranslationStrings = {
       ObjectInfo
     >;
   };
-  board: {
-    eyebrow: string;
-    title: string;
-    intro: string;
-    radar: string;
-    /** Link from the board header to Pomi's real radar issues. */
-    onGitHub: string;
-    /** Tag on the few made-up tickets (docs), so the real ones read as real. */
-    example: string;
-    filterAll: string;
-    toDecide: (count: number) => string;
-    columns: { decision: string; review: string; released: string };
-    status: {
-      building: string;
-      prReady: string;
-      alreadyImplemented: string;
-      merged: string;
-    };
-    accept: string;
-    ask: string;
-    reject: string;
-    confirm: string;
-    reconsider: string;
-    details: string;
-    openPr: (pr: number) => string;
-    showMore: (count: number) => string;
-    showLess: string;
-    rejected: (count: number) => string;
-    closed: (count: number) => string;
-    moreReleased: (count: number) => string;
-    emptyColumn: string;
-    openQuestion: string;
-    youAsked: string;
-    agentResearching: string;
-    agentReplied: string;
-    genericReply: string;
-    practices: {
-      title: string;
-      /** `{link}` in a body stands for the next of its links, in order. */
-      items: Array<ObjectInfo & { links?: Array<{ label: string; href: string }> }>;
-    };
-    card: {
-      problem: string;
-      goal: string;
-      today: string;
-      change: string;
-      fix: string;
-      inCode: string;
-      effort: string;
-      migration: string;
-      disagree: string;
-    };
-    modal: {
-      cancel: string;
-      acceptTitle: (id: string) => string;
-      acceptBody: string;
-      acceptLabel: string;
-      acceptPlaceholder: string;
-      acceptConfirm: string;
-      acceptQuestion: string;
-      askTitle: (id: string) => string;
-      askBody: string;
-      askLabel: string;
-      askSuggested: string;
-      askPlaceholder: string;
-      askConfirm: string;
-      recommended: string;
-      other: string;
-      otherPlaceholder: string;
-      rejectTitle: (id: string) => string;
-      rejectBody: string;
-      rejectReasons: string[];
-      rejectLabel: string;
-      rejectPlaceholder: string;
-      rejectConfirm: string;
-      confirmTitle: (id: string) => string;
-      confirmBody: string;
-      confirmLabel: string;
-      confirmPlaceholder: string;
-      confirmConfirm: string;
-      reconsiderTitle: (id: string) => string;
-      reconsiderBody: string;
-      reconsiderLabel: string;
-      reconsiderPlaceholder: string;
-      reconsiderConfirm: string;
-    };
-    drawer: {
-      close: string;
-      whyNow: string;
-      evidence: string;
-      plan: string;
-      updatedPlan: string;
-      acceptance: string;
-      validation: string;
-      watchFor: string;
-      roles: string;
-      roleAgent: string;
-      roleHuman: string;
-      roleCi: string;
-      pr: string;
-      notes: string;
-      source: string;
-      area: string;
-      existingWhy: string;
-      existingEvidence: string;
-      existingChecked: string;
-      existingGap: string;
-    };
-  };
   experience: {
     eyebrow: string;
     title: string;
@@ -201,16 +76,28 @@ export type TranslationStrings = {
     visit: string;
     confidential: string;
     conceptArt: string;
-    seeBoard: string;
     previous: string;
     next: string;
+  };
+  shorts: {
+    eyebrow: string;
+    title: string;
+    summary: string;
+    stats: Array<{ value: string; label: string }>;
+    /** The steps the agents run, in order, on the pipeline card. */
+    pipeline: string[];
+    pipelineLabel: string;
+    built: ObjectInfo[];
+    watch: string;
   };
   sideProjects: {
     eyebrow: string;
     title: string;
     stars: (count: number) => string;
     source: string;
-    more: string;
+    /** On a card that opens a project's bigger view. */
+    open: string;
+    close: string;
     archived: string;
     desktopFrame: string;
     phoneFrame: string;
@@ -254,7 +141,7 @@ export const translations: Record<Locale, TranslationStrings> = {
   en: {
     nav: {
       playground: 'Playground',
-      board: 'How I work',
+      shorts: 'Shorts Studio',
       experience: 'Experience',
       sideProjects: 'Side projects',
       menu: 'Open menu',
@@ -264,24 +151,27 @@ export const translations: Record<Locale, TranslationStrings> = {
     hero: {
       eyebrow: 'William Guinaudie',
       viewPhoto: 'See my photo',
-      role: 'Full-stack Engineer',
+      role: 'Forward Deployed Engineer',
       tagline:
-        'I build software with AI agents, and the setup that lets them work well in a real codebase.',
+        'Full-stack engineer. I build products with AI agents, and agent systems that run in production.',
       facts: ['Lausanne, Switzerland', 'Swiss B permit', 'English and French, both native'],
+      stat: {
+        value: '40M',
+        label: 'views in 30 days',
+        source: 'Shorts Studio, my AI video agents, on TikTok and YouTube',
+      },
       primaryCta: 'See my experience',
       secondaryCta: 'Download CV',
       closeInfo: 'Close',
       robotFollow: 'Follow my mouse',
       robotStop: 'Stop following',
-      nightShiftLink: 'See how I work',
-      strategyLink: 'See GameHub',
       tiltOff: 'Tilt to play',
       tiltOn: 'Tilt on',
       previous: 'Previous',
       next: 'Next',
       trio: {
         label: 'How I work with AI agents',
-        steps: { ticket: 'Day shift', agents: 'Claude Code + Codex', night: 'Night shift' },
+        steps: { ticket: 'Day shift', agents: 'Coding agents', night: 'Night shift' },
         headline: {
           ticket: 'I make the decisions',
           agents: 'Agents write the code',
@@ -292,38 +182,9 @@ export const translations: Record<Locale, TranslationStrings> = {
           ticket:
             'By day, I make the architecture decisions with the team. Agents explore the code with me and draft plans that I edit until they hold up.',
           agents:
-            'A modded Claude Code is my main driver, with the Codex CLI wired in to use both subscriptions. Each model takes the work it does best and checks the other’s.',
+            'A modded Claude Code is my main driver, with Codex and Antigravity wired in, and OpenRouter for any other model. Each takes the work it does best and checks the others’.',
           night:
             'Overnight, agents triage feedback and errors, and explorers hunt for security issues and performance wins. In the morning, I decide.',
-        },
-      },
-      more: {
-        title: 'More about me',
-        addAll: 'Add everything',
-        tidy: 'Tidy up',
-        items: {
-          mountain: { title: 'Switzerland', body: 'B permit ✓' },
-          flags: { title: 'EN · FR', body: 'Both native' },
-          robot: { title: 'Automation', body: 'At home too' },
-          sport: { title: 'Walk and talk', body: 'Dictating at 4.5 km/h' },
-          oss: { title: 'Open source', body: 'My own forks' },
-          server: { title: 'Homelab', body: 'Self-hosted' },
-          keys: { title: 'Shortcuts', body: 'Press / to search' },
-          strategy: { title: 'Strategy games', body: 'One more turn' },
-        },
-        caption: {
-          flags:
-            'I am a dual British and French citizen, native in English and French. German: A2 (school level).',
-          mountain:
-            'My favourite place is the mountains, so Switzerland worked out suspiciously well. Swiss B permit: already sorted.',
-          sport:
-            'I love to move. At my standing desk I walk on a walking pad and dictate much of what I write.',
-          robot: 'I automate where it makes sense, at home too, with agent workflows.',
-          server:
-            'I love hardware. I self-host what I can on my homelab, and my side projects can be self-hosted too.',
-          oss: 'I run my own forks of several open-source projects, tailored to my needs, and contribute upstream when I can.',
-          strategy:
-            'I love strategy games: thinking a few turns ahead, then adapting. I design my own on GameHub.',
         },
       },
       objects: {
@@ -336,8 +197,8 @@ export const translations: Record<Locale, TranslationStrings> = {
           body: 'I would rather press a key than reach for the mouse. Press / to search this site.',
         },
         agents: {
-          title: 'Claude Code and Codex',
-          body: 'A modded Claude Code is my main driver, with the Codex CLI wired in to make full use of both subscriptions. Each model takes the work it does best and checks the other’s.',
+          title: 'Coding agents',
+          body: 'A modded Claude Code is my main driver, with Codex and Antigravity wired in to make full use of each subscription, and OpenRouter for any other model. Each takes the work it does best and checks the others’.',
         },
         oss: {
           title: 'Open source',
@@ -369,157 +230,43 @@ export const translations: Record<Locale, TranslationStrings> = {
         },
         strategy: {
           title: 'Strategy games',
-          body: 'I love strategy games: thinking a few turns ahead, then adapting when the other side moves. I design my own on GameHub, further down.',
+          body: 'I love strategy games: thinking a few turns ahead, then adapting when the other side moves. I design my own on GameHub.',
         },
       },
     },
-    board: {
-      eyebrow: '03 · How I work',
-      title: 'I decide what the agents build.',
-      intro: 'A replay of the board from Pomi, my side project.',
-      radar: 'Daily radar',
-      onGitHub: 'Real issues on GitHub',
-      example: 'Example',
-      filterAll: 'All',
-      toDecide: (count) => `${count} to decide`,
-      columns: {
-        decision: 'To decide',
-        review: 'To review',
-        released: 'Released',
-      },
-      status: {
-        building: 'Agent implementing',
-        prReady: 'PR ready for review',
-        alreadyImplemented: 'The agent found it already built',
-        merged: 'Merged',
-      },
-      accept: 'Accept',
-      ask: 'Ask a question',
-      reject: 'Reject',
-      confirm: 'Confirm',
-      reconsider: 'Reconsider',
-      details: 'Details',
-      openPr: (pr) => `Review PR #${pr} on GitHub`,
-      showMore: (count) => `Show ${count} more ticket${count === 1 ? '' : 's'}`,
-      showLess: 'Show fewer tickets',
-      rejected: (count) => `${count} rejected`,
-      closed: (count) => `${count} closed as already built`,
-      moreReleased: (count) => `+${count} more released`,
-      emptyColumn: 'Nothing here right now',
-      openQuestion: 'Open question: you answer it when you accept',
-      youAsked: 'You asked',
-      agentResearching: 'The agent is looking into it…',
-      agentReplied: 'The agent replied',
-      genericReply:
-        'Noted: the agent looks into it on its next run and replies here. The ticket waits for your decision.',
-      practices: {
-        title: 'How I keep agent runs in check',
-        items: [
-          {
-            title: 'Ownership',
-            body: '{link} has me reason through each plan before it is built, and Geoffrey Litt’s {link} quizzes me on each PR.',
-            links: [
-              { label: 'VibeWise', href: 'https://github.com/nykooi1/vibe-wise' },
-              {
-                label: 'explain-diff',
-                href: 'https://gist.github.com/geoffreylitt/a29df1b5f9865506e8952488eac3d524',
-              },
-            ],
-          },
-          {
-            title: 'Feedback loop',
-            body: 'My accepts, rejections and review comments go back into the agents’ instructions.',
-          },
-          {
-            title: 'Scoring',
-            body: 'Each agent plan comes with an effort estimate and its evidence, plus a question when the agent is unsure.',
-          },
-          {
-            title: 'Retrospectives',
-            body: 'Matt Pocock’s {link} takes me back over past agent runs to improve the instructions.',
-            links: [
-              {
-                label: 'retro skill',
-                href: 'https://github.com/mattpocock/skills/tree/main/skills/engineering/retro',
-              },
-            ],
-          },
-        ],
-      },
-      card: {
-        problem: 'Problem',
-        goal: 'Goal',
-        today: 'Today',
-        change: 'Change',
-        fix: 'Fix',
-        inCode: 'In the code',
-        effort: 'Effort',
-        migration: 'Migration',
-        disagree: 'What disagrees',
-      },
-      modal: {
-        cancel: 'Cancel',
-        acceptTitle: (id) => `Accept ${id}`,
-        acceptBody:
-          'Your answer to the agent’s question goes into the plan. The agent then implements it and opens a pull request; nothing ships before you review it.',
-        acceptLabel: 'Note for the agent (optional)',
-        acceptPlaceholder: 'e.g. keep it behind a feature flag',
-        acceptConfirm: 'Accept',
-        acceptQuestion: 'The agent asks',
-        askTitle: (id) => `Ask the agent about ${id}`,
-        askBody:
-          'Not sure yet? The planning agent looks into your question and replies on the ticket. The decision stays with you.',
-        askLabel: 'Your question',
-        askSuggested: 'Suggested',
-        askPlaceholder: 'e.g. what happens to routes already started?',
-        askConfirm: 'Send',
-        recommended: 'Recommended',
-        other: 'Other',
-        otherPlaceholder: 'Your own answer',
-        rejectTitle: (id) => `Reject ${id}`,
-        rejectBody:
-          'The agent learns from your reason and will not propose this again unless something changes.',
-        rejectReasons: ['Not worth it now', 'Out of scope', 'Already planned', 'The plan is wrong'],
-        rejectLabel: 'Why? (optional)',
-        rejectPlaceholder: 'Tell the agent what it missed',
-        rejectConfirm: 'Reject',
-        confirmTitle: (id) => `Close ${id} as already built`,
-        confirmBody:
-          'The existing work covers the ticket, so it closes as done and nothing new gets built.',
-        confirmLabel: 'Note (optional)',
-        confirmPlaceholder: 'e.g. make the field easier to find later',
-        confirmConfirm: 'Confirm and close',
-        reconsiderTitle: (id) => `Reconsider ${id}`,
-        reconsiderBody: 'The ticket goes back to the agent to implement, with your reason.',
-        reconsiderLabel: 'What does the existing work miss?',
-        reconsiderPlaceholder: 'e.g. customers must see the field without opening “More options”',
-        reconsiderConfirm: 'Send back',
-      },
-      drawer: {
-        close: 'Close ticket',
-        whyNow: 'Why now',
-        evidence: 'Evidence from the codebase',
-        plan: 'Plan',
-        updatedPlan: 'Updated after your answer',
-        acceptance: 'Acceptance criteria',
-        validation: 'How we check it',
-        watchFor: 'What to watch for',
-        roles: 'Who does what',
-        roleAgent: 'Agents: research, plan, implement',
-        roleHuman: 'Me: decide, own the change, ship',
-        roleCi: 'CI: lint, types, tests on every PR',
-        pr: 'Pull request',
-        notes: 'Your notes',
-        source: 'Source',
-        area: 'Area',
-        existingWhy: 'Why no new implementation is needed',
-        existingEvidence: 'Evidence',
-        existingChecked: 'How it was checked',
-        existingGap: 'What could still be missing',
-      },
+    shorts: {
+      eyebrow: '02 · Current project',
+      title: 'AI agents that make and publish short videos.',
+      summary:
+        'Shorts Studio’s agents make each video end to end, from research to upload, and its YouTube channel is monetised.',
+      stats: [
+        { value: '40M', label: 'views in 30 days on TikTok and YouTube' },
+        { value: '3', label: 'AI providers orchestrated: Anthropic, OpenAI, Google' },
+      ],
+      pipeline: ['Research', 'Script', 'Voice', '3D', 'Edit', 'Render', 'Review', 'Upload'],
+      pipelineLabel: 'What the agents do for each video',
+      built: [
+        {
+          title: 'Multi-model orchestration',
+          body: 'Each step runs on the model and reasoning effort that does it best for its cost, across Claude, GPT and Gemini.',
+        },
+        {
+          title: 'Cost control',
+          body: 'Shorts Studio estimates every job, logs costs per video and routes work between providers to get the most from each subscription.',
+        },
+        {
+          title: 'Evals and cross-review',
+          body: 'Automated checks run on every render, and models from different providers review each other’s work.',
+        },
+        {
+          title: 'Feedback becomes rules',
+          body: 'My notes and rejections on Shorts Studio videos become rules for the next run.',
+        },
+      ],
+      watch: 'Watch on',
     },
     experience: {
-      eyebrow: '02 · Experience',
+      eyebrow: '03 · Experience',
       title: 'Five years building web and mobile products.',
       present: 'Now',
       fullTime: 'Full time',
@@ -529,7 +276,6 @@ export const translations: Record<Locale, TranslationStrings> = {
       visit: 'Visit',
       confidential: 'Client work is confidential: illustrations only.',
       conceptArt: 'Concept art of the financial-planning app',
-      seeBoard: 'See how it works',
       previous: 'Previous screen',
       next: 'Next screen',
     },
@@ -538,7 +284,8 @@ export const translations: Record<Locale, TranslationStrings> = {
       title: 'Open-source projects I built.',
       stars: (count) => `${count}+ stars`,
       source: 'Source code',
-      more: 'More projects',
+      open: 'Open',
+      close: 'Close',
       archived: 'Archived',
       desktopFrame: 'GameHub · desktop',
       phoneFrame: 'GameHub · phone',
@@ -546,7 +293,7 @@ export const translations: Record<Locale, TranslationStrings> = {
     },
     footer: {
       title: 'Building a team that works with AI agents?',
-      body: 'I am open to full-stack and AI engineering roles in Switzerland.',
+      body: 'I am open to forward deployed and full-stack roles in Switzerland.',
       email: 'Email me',
       builtWith: 'Built with Next.js, React Three Fiber and Rapier.',
     },
@@ -584,7 +331,7 @@ export const translations: Record<Locale, TranslationStrings> = {
   fr: {
     nav: {
       playground: 'Playground',
-      board: 'Ma méthode',
+      shorts: 'Shorts Studio',
       experience: 'Expérience',
       sideProjects: 'Projets perso',
       menu: 'Ouvrir le menu',
@@ -594,24 +341,27 @@ export const translations: Record<Locale, TranslationStrings> = {
     hero: {
       eyebrow: 'William Guinaudie',
       viewPhoto: 'Voir ma photo',
-      role: 'Développeur full-stack',
+      role: 'Forward Deployed Engineer',
       tagline:
-        'Je développe avec des agents IA, et l’outillage qui les rend fiables sur une vraie codebase.',
+        'Développeur full-stack. Je construis des produits avec des agents IA, et des systèmes d’agents qui tournent en production.',
       facts: ['Lausanne, Suisse', 'Permis B', 'Bilingue français-anglais'],
+      stat: {
+        value: '40 M',
+        label: 'de vues en 30 jours',
+        source: 'Shorts Studio, mes agents vidéo IA, sur TikTok et YouTube',
+      },
       primaryCta: 'Voir mon expérience',
       secondaryCta: 'Télécharger le CV',
       closeInfo: 'Fermer',
       robotFollow: 'Suivre ma souris',
       robotStop: 'Arrêter de suivre',
-      nightShiftLink: 'Voir ma méthode',
-      strategyLink: 'Voir GameHub',
       tiltOff: 'Incliner pour jouer',
       tiltOn: 'Inclinaison active',
       previous: 'Précédent',
       next: 'Suivant',
       trio: {
         label: 'Comment je travaille avec les agents IA',
-        steps: { ticket: 'Équipe de jour', agents: 'Claude Code + Codex', night: 'Équipe de nuit' },
+        steps: { ticket: 'Équipe de jour', agents: 'Agents de code', night: 'Équipe de nuit' },
         turnHint: 'Fais-le tourner',
         headline: {
           ticket: 'Je prends les décisions',
@@ -622,38 +372,9 @@ export const translations: Record<Locale, TranslationStrings> = {
           ticket:
             'Le jour, je prends les décisions d’architecture avec l’équipe. Les agents explorent le code avec moi et rédigent des plans que je retravaille jusqu’à ce qu’ils tiennent la route.',
           agents:
-            'Une version moddée de Claude Code est mon outil principal, avec la CLI Codex intégrée pour profiter de mes deux abonnements. Chaque modèle prend ce qu’il fait le mieux et vérifie l’autre.',
+            'Une version moddée de Claude Code est mon outil principal, avec Codex et Antigravity intégrés, et OpenRouter pour tout autre modèle. Chacun prend ce qu’il fait le mieux et vérifie les autres.',
           night:
             'La nuit, des agents trient retours et erreurs, et des explorateurs traquent failles de sécurité et gains de performance. Le matin, je décide.',
-        },
-      },
-      more: {
-        title: 'Plus sur moi',
-        addAll: 'Tout ajouter',
-        tidy: 'Ranger',
-        items: {
-          mountain: { title: 'Suisse', body: 'Permis B ✓' },
-          flags: { title: 'FR · EN', body: 'Deux langues maternelles' },
-          robot: { title: 'Automatisation', body: 'À la maison aussi' },
-          sport: { title: 'Marcher et parler', body: 'Je dicte à 4,5 km/h' },
-          oss: { title: 'Open source', body: 'Mes propres forks' },
-          server: { title: 'Homelab', body: 'Auto-hébergé' },
-          keys: { title: 'Raccourcis', body: 'Appuie sur / pour chercher' },
-          strategy: { title: 'Jeux de stratégie', body: 'Encore un tour' },
-        },
-        caption: {
-          flags:
-            'J’ai la double nationalité française et britannique, et deux langues maternelles, le français et l’anglais. Allemand : A2 (niveau scolaire).',
-          mountain:
-            'Quand on préfère la montagne à tout, finir en Suisse tombe étrangement bien. Permis B : déjà en poche.',
-          sport:
-            'J’adore bouger. À mon bureau debout, je marche sur un tapis et je dicte une bonne partie de ce que j’écris.',
-          robot: 'J’automatise là où ça a du sens, à la maison aussi, avec des workflows d’agents.',
-          server:
-            'Passionné de hardware, j’auto-héberge ce que je peux sur mon homelab, et mes projets perso peuvent l’être aussi.',
-          oss: 'J’entretiens mes propres forks de plusieurs projets open source, adaptés à mes besoins, et je contribue quand je peux.',
-          strategy:
-            'J’adore les jeux de stratégie : voir quelques tours à l’avance, puis s’adapter. Je conçois les miens sur GameHub.',
         },
       },
       objects: {
@@ -666,8 +387,8 @@ export const translations: Record<Locale, TranslationStrings> = {
           body: 'Je préfère une touche à la souris. Appuie sur / pour chercher sur le site.',
         },
         agents: {
-          title: 'Claude Code et Codex',
-          body: 'Une version moddée de Claude Code est mon outil principal, avec la CLI Codex intégrée pour exploiter pleinement mes deux abonnements. Chaque modèle prend ce qu’il fait le mieux et vérifie le travail de l’autre.',
+          title: 'Agents de code',
+          body: 'Une version moddée de Claude Code est mon outil principal, avec Codex et Antigravity intégrés pour exploiter pleinement chaque abonnement, et OpenRouter pour tout autre modèle. Chacun prend ce qu’il fait le mieux et vérifie le travail des autres.',
         },
         oss: {
           title: 'Open source',
@@ -699,159 +420,52 @@ export const translations: Record<Locale, TranslationStrings> = {
         },
         strategy: {
           title: 'Les jeux de stratégie',
-          body: 'J’adore les jeux de stratégie : voir quelques tours à l’avance, puis s’adapter quand l’adversaire joue. Je conçois les miens sur GameHub, plus bas.',
+          body: 'J’adore les jeux de stratégie : voir quelques tours à l’avance, puis s’adapter quand l’adversaire joue. Je conçois les miens sur GameHub.',
         },
       },
     },
-    board: {
-      eyebrow: '03 · Ma méthode',
-      title: 'Je décide de ce que les agents construisent.',
-      intro: 'Une reproduction du tableau de Pomi, mon projet perso.',
-      radar: 'Radar quotidien',
-      onGitHub: 'Les vrais tickets sur GitHub',
-      example: 'Exemple',
-      filterAll: 'Tout',
-      toDecide: (count) => `${count} à décider`,
-      columns: {
-        decision: 'À décider',
-        review: 'À relire',
-        released: 'En production',
-      },
-      status: {
-        building: 'L’agent implémente',
-        prReady: 'PR prête à relire',
-        alreadyImplemented: 'L’agent l’a trouvé déjà en place',
-        merged: 'Mergée',
-      },
-      accept: 'Accepter',
-      ask: 'Poser une question',
-      reject: 'Rejeter',
-      confirm: 'Confirmer',
-      reconsider: 'Reconsidérer',
-      details: 'Détails',
-      openPr: (pr) => `Relire la PR #${pr} sur GitHub`,
-      showMore: (count) => `Voir ${count} ticket${count > 1 ? 's' : ''} de plus`,
-      showLess: 'Voir moins de tickets',
-      rejected: (count) => (count <= 1 ? `${count} rejeté` : `${count} rejetés`),
-      closed: (count) =>
-        count <= 1 ? `${count} fermé, déjà en place` : `${count} fermés, déjà en place`,
-      moreReleased: (count) => `+${count} autres en production`,
-      emptyColumn: 'Rien pour le moment',
-      openQuestion: 'Question ouverte : tu y réponds en acceptant',
-      youAsked: 'Ta question',
-      agentResearching: 'L’agent se renseigne…',
-      agentReplied: 'Réponse de l’agent',
-      genericReply:
-        'Noté : l’agent s’en occupe à son prochain run et répond ici. Le ticket attend ta décision.',
-      practices: {
-        title: 'Comment je garde la main sur les runs d’agents',
-        items: [
-          {
-            title: 'Maîtrise',
-            body: '{link} m’oblige à raisonner sur chaque plan avant qu’il soit construit, et le {link} de Geoffrey Litt me questionne sur chaque PR.',
-            links: [
-              { label: 'VibeWise', href: 'https://github.com/nykooi1/vibe-wise' },
-              {
-                label: 'explain-diff',
-                href: 'https://gist.github.com/geoffreylitt/a29df1b5f9865506e8952488eac3d524',
-              },
-            ],
-          },
-          {
-            title: 'Boucle de retours',
-            body: 'Mes acceptations, mes rejets et mes commentaires de relecture repartent dans les instructions des agents.',
-          },
-          {
-            title: 'Scoring',
-            body: 'Chaque plan d’agent arrive avec une estimation de l’effort et ses preuves, plus une question quand l’agent doute.',
-          },
-          {
-            title: 'Rétrospectives',
-            body: 'Le {link} de Matt Pocock me fait repasser sur les runs d’agents passés pour améliorer les instructions.',
-            links: [
-              {
-                label: 'skill retro',
-                href: 'https://github.com/mattpocock/skills/tree/main/skills/engineering/retro',
-              },
-            ],
-          },
-        ],
-      },
-      card: {
-        problem: 'Problème',
-        goal: 'Objectif',
-        today: 'Aujourd’hui',
-        change: 'Changement',
-        fix: 'Correctif',
-        inCode: 'Dans le code',
-        effort: 'Effort',
-        migration: 'Migration',
-        disagree: 'Ce qui se contredit',
-      },
-      modal: {
-        cancel: 'Annuler',
-        acceptTitle: (id) => `Accepter ${id}`,
-        acceptBody:
-          'Ta réponse à la question de l’agent entre dans le plan. L’agent l’implémente ensuite et ouvre une pull request ; rien ne part sans ta relecture.',
-        acceptLabel: 'Une note pour l’agent (facultatif)',
-        acceptPlaceholder: 'ex. garde-le derrière un feature flag',
-        acceptConfirm: 'Accepter',
-        acceptQuestion: 'L’agent demande',
-        askTitle: (id) => `Poser une question à l’agent sur ${id}`,
-        askBody:
-          'Pas encore sûr ? L’agent de planification creuse ta question et répond sur le ticket. La décision reste la tienne.',
-        askLabel: 'Ta question',
-        askSuggested: 'Suggestion',
-        askPlaceholder: 'ex. que deviennent les tournées déjà commencées ?',
-        askConfirm: 'Envoyer',
-        recommended: 'Recommandé',
-        other: 'Autre',
-        otherPlaceholder: 'Ta propre réponse',
-        rejectTitle: (id) => `Rejeter ${id}`,
-        rejectBody:
-          'L’agent apprend de ta raison et ne le reproposera pas, sauf si quelque chose change.',
-        rejectReasons: ['Pas prioritaire', 'Hors périmètre', 'Déjà prévu', 'Le plan est faux'],
-        rejectLabel: 'Pourquoi ? (facultatif)',
-        rejectPlaceholder: 'Dis à l’agent ce qu’il a raté',
-        rejectConfirm: 'Rejeter',
-        confirmTitle: (id) => `Fermer ${id}, déjà en place`,
-        confirmBody:
-          'Le travail existant couvre le ticket : il se ferme comme terminé, sans rien construire de nouveau.',
-        confirmLabel: 'Une note (facultatif)',
-        confirmPlaceholder: 'ex. rendre le champ plus facile à trouver plus tard',
-        confirmConfirm: 'Confirmer et fermer',
-        reconsiderTitle: (id) => `Reconsidérer ${id}`,
-        reconsiderBody: 'Le ticket repart chez l’agent pour être implémenté, avec ta raison.',
-        reconsiderLabel: 'Que manque-t-il au travail existant ?',
-        reconsiderPlaceholder:
-          'ex. les clients doivent voir le champ sans ouvrir « Plus d’options »',
-        reconsiderConfirm: 'Renvoyer',
-      },
-      drawer: {
-        close: 'Fermer le ticket',
-        whyNow: 'Pourquoi maintenant',
-        evidence: 'Ce que montre la codebase',
-        plan: 'Plan',
-        updatedPlan: 'Mis à jour après ta réponse',
-        acceptance: "Critères d'acceptation",
-        validation: 'Comment on vérifie',
-        watchFor: 'Points de vigilance',
-        roles: 'Qui fait quoi',
-        roleAgent: 'Les agents : cherchent, planifient, implémentent',
-        roleHuman: 'Moi : je décide, je réponds du changement, je livre',
-        roleCi: 'La CI : lint, types et tests sur chaque PR',
-        pr: 'Pull request',
-        notes: 'Tes notes',
-        source: 'Source',
-        area: 'Zone',
-        existingWhy: 'Pourquoi rien de nouveau n’est nécessaire',
-        existingEvidence: 'Preuves',
-        existingChecked: 'Comment ça a été vérifié',
-        existingGap: 'Ce qui pourrait encore manquer',
-      },
+    shorts: {
+      eyebrow: '02 · Projet actuel',
+      title: 'Des agents IA qui produisent et publient des vidéos courtes.',
+      summary:
+        'Les agents de Shorts Studio produisent chaque vidéo de bout en bout, de la recherche à la mise en ligne, et sa chaîne YouTube est monétisée.',
+      stats: [
+        { value: '40 M', label: 'de vues en 30 jours sur TikTok et YouTube' },
+        { value: '3', label: 'fournisseurs d’IA orchestrés : Anthropic, OpenAI, Google' },
+      ],
+      pipeline: [
+        'Recherche',
+        'Script',
+        'Voix',
+        '3D',
+        'Montage',
+        'Rendu',
+        'Contrôle',
+        'Mise en ligne',
+      ],
+      pipelineLabel: 'Ce que font les agents pour chaque vidéo',
+      built: [
+        {
+          title: 'Orchestration multi-modèles',
+          body: 'Chaque étape tourne sur le modèle et le niveau de raisonnement les plus efficaces pour leur coût, entre Claude, GPT et Gemini.',
+        },
+        {
+          title: 'Maîtrise des coûts',
+          body: 'Shorts Studio estime chaque job, suit les coûts par vidéo et répartit le travail entre fournisseurs pour tirer le maximum de chaque abonnement.',
+        },
+        {
+          title: 'Evals et relecture croisée',
+          body: 'Des contrôles automatiques tournent sur chaque rendu, et des modèles de fournisseurs différents relisent le travail des autres.',
+        },
+        {
+          title: 'Les retours deviennent des règles',
+          body: 'Mes notes et mes refus sur les vidéos de Shorts Studio deviennent des règles pour la suite.',
+        },
+      ],
+      watch: 'Voir sur',
     },
     experience: {
-      eyebrow: '02 · Expérience',
+      eyebrow: '03 · Expérience',
       title: 'Cinq ans à construire des produits web et mobiles.',
       present: 'Actuel',
       fullTime: 'Temps plein',
@@ -861,7 +475,6 @@ export const translations: Record<Locale, TranslationStrings> = {
       visit: 'Voir',
       confidential: 'Travail client confidentiel : simples illustrations.',
       conceptArt: "Illustrations de l'app de planification financière",
-      seeBoard: 'Voir comment ça marche',
       previous: 'Écran précédent',
       next: 'Écran suivant',
     },
@@ -870,7 +483,8 @@ export const translations: Record<Locale, TranslationStrings> = {
       title: 'Des projets open source que j’ai développés.',
       stars: (count) => `${count}+ étoiles`,
       source: 'Code source',
-      more: 'Autres projets',
+      open: 'Ouvrir',
+      close: 'Fermer',
       archived: 'Archivé',
       desktopFrame: 'GameHub · ordinateur',
       phoneFrame: 'GameHub · téléphone',
@@ -878,7 +492,7 @@ export const translations: Record<Locale, TranslationStrings> = {
     },
     footer: {
       title: 'Tu montes une équipe qui travaille avec des agents IA ?',
-      body: 'Je suis ouvert à des postes de développeur full-stack ou IA en Suisse.',
+      body: 'Je suis ouvert à des postes de Forward Deployed Engineer ou de développeur full-stack en Suisse.',
       email: 'Écris-moi',
       builtWith: 'Construit avec Next.js, React Three Fiber et Rapier.',
     },

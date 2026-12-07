@@ -1,17 +1,21 @@
-import { type CSSProperties, useEffect, useState } from 'react';
+import { type CSSProperties, useCallback, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
-import { FiArrowUpRight, FiCpu, FiGithub, FiStar } from 'react-icons/fi';
+import {
+  FiArrowUpRight,
+  FiChevronLeft,
+  FiChevronRight,
+  FiCpu,
+  FiGithub,
+  FiMaximize2,
+  FiStar,
+  FiX,
+} from 'react-icons/fi';
 import SectionHeading from '@components/SectionHeading';
 import SwipeRow from '@components/SwipeRow';
 import TechBadge from '@components/TechBadge';
-import { gamehubId, sectionIds } from '@config/links';
-import {
-  type Callout,
-  type FeaturedProject,
-  featuredProjects,
-  smallProjects,
-} from '@config/sideProjects';
+import { sectionIds } from '@config/links';
+import { type Callout, type FeaturedProject, projectRow } from '@config/sideProjects';
 import { useLanguage } from '@hooks/useLanguage';
 import { useMediaQuery } from '@hooks/useMediaQuery';
 import { cx } from '@lib/cx';
@@ -153,14 +157,6 @@ function Callouts({ callouts, columns = false }: { callouts?: Callout[]; columns
               {callout.title[locale]}
             </p>
             <p className="mt-1.5 text-[13px] leading-relaxed text-ink/80">{callout.body[locale]}</p>
-            {callout.linkToBoard && (
-              <a
-                href={`#${sectionIds.board}`}
-                className="mt-2.5 inline-block font-mono text-xs text-accent hover:underline"
-              >
-                ↑ {strings.nav.board}
-              </a>
-            )}
           </div>
         ))}
       </SwipeRow>
@@ -227,10 +223,7 @@ function GameHubBlock({ project }: { project: FeaturedProject }) {
   // Phones get the phone only: a desktop scaled to their width is too small to play.
   const roomy = useMediaQuery('(min-width: 640px)');
   return (
-    <article
-      id={gamehubId}
-      className="relative overflow-hidden rounded-3xl border border-line bg-surface/50 p-4 sm:p-7"
-    >
+    <article className="relative overflow-hidden rounded-3xl border border-line bg-surface/50 p-4 sm:p-7">
       <Glow color={project.accent} />
       <div className="relative">
         <ProjectInfo project={project} split />
@@ -252,102 +245,243 @@ function GameHubBlock({ project }: { project: FeaturedProject }) {
   );
 }
 
+/**
+ * A featured project's full view, over the page: a modal dialog in the top layer, so no
+ * section's containment holds it. Escape, the close button or a click round it puts it away.
+ */
+function ProjectModal({ project, onClose }: { project: FeaturedProject; onClose: () => void }) {
+  const { strings } = useLanguage();
+  const dialog = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const element = dialog.current;
+    element?.showModal();
+    return () => element?.close();
+  }, []);
+
+  return (
+    // A click on the dialog itself, not the panel, is a click on the backdrop round it.
+    // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
+    <dialog
+      ref={dialog}
+      aria-label={project.name}
+      data-scroll-lock
+      onClose={onClose}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) {
+          onClose();
+        }
+      }}
+      className="m-auto max-h-none w-full max-w-none bg-transparent p-0 backdrop:bg-black/75 max-sm:mb-0 sm:w-[min(72rem,calc(100vw_-_3rem))]"
+    >
+      <div className="animate-fade-up scrollbar-thin relative max-h-[92svh] overflow-y-auto rounded-t-3xl bg-bg shadow-2xl sm:rounded-3xl">
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label={strings.sideProjects.close}
+          className="absolute right-3 top-3 z-10 grid size-9 place-items-center rounded-full border border-line-strong bg-bg/90 text-muted transition hover:text-ink sm:right-4 sm:top-4"
+        >
+          <FiX aria-hidden />
+        </button>
+        {project.id === 'pomi' ? (
+          <PomiBlock project={project} />
+        ) : (
+          <GameHubBlock project={project} />
+        )}
+      </div>
+    </dialog>
+  );
+}
+
+const cardClass =
+  'group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-line bg-surface/40 text-left transition hover:-translate-y-0.5 hover:border-line-strong hover:bg-surface-2/60';
+
+/** The picture at the top of a card. */
+function Cover({
+  src,
+  accent,
+  logo,
+  dim,
+}: {
+  src: string;
+  accent?: string;
+  logo?: boolean;
+  dim?: boolean;
+}) {
+  return (
+    <span
+      className="relative block aspect-[16/10] overflow-hidden bg-surface-2"
+      style={
+        accent
+          ? {
+              background: `radial-gradient(90% 90% at 50% 100%, color-mix(in srgb, ${accent} 30%, transparent), var(--color-surface-2))`,
+            }
+          : undefined
+      }
+    >
+      {logo ? (
+        <Image
+          src={src}
+          alt=""
+          width={64}
+          height={64}
+          className="absolute left-1/2 top-1/2 size-16 -translate-x-1/2 -translate-y-1/2 rounded-2xl shadow-xl transition group-hover:scale-105"
+        />
+      ) : (
+        <Image
+          src={src}
+          alt=""
+          fill
+          sizes="(min-width: 1024px) 220px, 260px"
+          className={cx(
+            'object-cover transition duration-500 group-hover:scale-[1.03]',
+            dim && 'opacity-60 grayscale'
+          )}
+        />
+      )}
+    </span>
+  );
+}
+
 export default function SideProjectsSection() {
   const { strings, locale } = useLanguage();
   const t = strings.sideProjects;
+  const [open, setOpen] = useState<FeaturedProject | null>(null);
+  const close = useCallback(() => setOpen(null), []);
+  const row = useRef<HTMLUListElement>(null);
+  const [edges, setEdges] = useState({ start: true, end: true });
 
-  // No content-visibility here, unlike the other sections: the games load before the visitor
-  // scrolls to them, and a frame inside a skipped subtree never sizes its 3D canvas.
+  // The arrows show only when the row runs past the screen, and fade at either end.
+  useEffect(() => {
+    const list = row.current;
+    if (!list) {
+      return undefined;
+    }
+    const measure = () =>
+      setEdges({
+        start: list.scrollLeft <= 4,
+        end: list.scrollLeft + list.clientWidth >= list.scrollWidth - 4,
+      });
+    measure();
+    list.addEventListener('scroll', measure, { passive: true });
+    window.addEventListener('resize', measure);
+    return () => {
+      list.removeEventListener('scroll', measure);
+      window.removeEventListener('resize', measure);
+    };
+  }, []);
+  const scrollBy = (direction: 1 | -1) =>
+    row.current?.scrollBy({ left: direction * row.current.clientWidth * 0.8, behavior: 'smooth' });
+  const scrolls = !(edges.start && edges.end);
+
   return (
     <section
       id={sectionIds.sideProjects}
-      className="section-start border-t border-line pb-12 pt-12 sm:pb-8 sm:pt-20"
+      className="section-start content-auto border-t border-line pb-12 pt-12 sm:pb-16 sm:pt-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <SectionHeading eyebrow={t.eyebrow} title={t.title} />
-
-        <div className="mt-6 space-y-4 sm:mt-10 sm:space-y-5">
-          {featuredProjects.map((project) =>
-            project.id === 'pomi' ? (
-              <PomiBlock key={project.id} project={project} />
-            ) : (
-              <GameHubBlock key={project.id} project={project} />
-            )
+        <SectionHeading eyebrow={t.eyebrow} title={t.title}>
+          {scrolls && (
+            <div className="flex gap-2 max-sm:hidden">
+              {([-1, 1] as const).map((direction) => (
+                <button
+                  key={direction}
+                  type="button"
+                  onClick={() => scrollBy(direction)}
+                  disabled={direction === -1 ? edges.start : edges.end}
+                  aria-label={
+                    direction === -1 ? strings.experience.previous : strings.experience.next
+                  }
+                  className="grid size-9 place-items-center rounded-full border border-line-strong text-muted transition hover:border-ink hover:text-ink disabled:opacity-30 disabled:hover:border-line-strong"
+                >
+                  {direction === -1 ? (
+                    <FiChevronLeft aria-hidden />
+                  ) : (
+                    <FiChevronRight aria-hidden />
+                  )}
+                </button>
+              ))}
+            </div>
           )}
-        </div>
+        </SectionHeading>
 
-        <h3 className="mt-10 font-mono text-[11px] uppercase tracking-[0.14em] text-faint sm:mt-12">
-          {t.more}
-        </h3>
-        <SwipeRow
-          label={t.more}
-          className="mt-4 sm:grid sm:grid-cols-2 sm:gap-3 lg:grid-cols-4"
-          itemWidth="max-sm:w-[75%]"
+        <ul
+          ref={row}
+          className="no-scrollbar -mx-4 mt-6 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-1 sm:-mx-6 sm:mt-8 sm:scroll-px-6 sm:px-6"
         >
-          {smallProjects.map((project) => {
-            const repos = [project.github ?? []].flat();
+          {projectRow.map((entry) => {
+            const { project } = entry;
+            const key = entry.kind === 'featured' ? entry.project.id : entry.project.name;
             return (
-              <div
-                key={project.name}
-                className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface/40"
+              <li
+                key={key}
+                className="w-[62%] shrink-0 snap-start sm:w-[220px] lg:w-[calc((100%_-_3.75rem)_/_6)]"
               >
-                <div className="relative aspect-[2/1] bg-surface-2">
-                  <Image
-                    src={project.image}
-                    alt=""
-                    fill
-                    sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw"
-                    className={cx('object-cover', project.archived && 'opacity-60 grayscale')}
-                  />
-                </div>
-                <div className="flex flex-1 flex-col p-3.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <h4 className="font-medium">{project.name}</h4>
-                    {project.stars && (
-                      <span className="inline-flex shrink-0 items-center gap-1 rounded bg-[#e3b341]/15 px-1.5 py-0.5 font-mono text-[10px] text-[#e3b341]">
-                        <FiStar aria-hidden className="size-3 fill-current" />
-                        {t.stars(project.stars)}
+                {entry.kind === 'featured' ? (
+                  <button
+                    type="button"
+                    data-project-open={entry.project.id}
+                    onClick={() => setOpen(entry.project)}
+                    aria-haspopup="dialog"
+                    className={cardClass}
+                  >
+                    <Cover
+                      src={entry.project.cover}
+                      accent={entry.project.accent}
+                      logo={entry.project.id === 'pomi'}
+                    />
+                    <span className="flex flex-1 flex-col p-3">
+                      <span className="flex items-center justify-between gap-2">
+                        <h3 className="font-medium">{project.name}</h3>
+                        <FiMaximize2
+                          aria-hidden
+                          className="size-3.5 shrink-0 text-faint transition group-hover:text-accent"
+                        />
                       </span>
-                    )}
-                    {project.archived && (
-                      <span className="rounded bg-surface-3 px-1.5 py-0.5 font-mono text-[10px] text-faint">
-                        {t.archived}
+                      <span className="mt-1 line-clamp-2 text-[13px] leading-snug text-muted">
+                        {entry.project.tagline[locale]}
                       </span>
-                    )}
-                  </div>
-                  <p className="mt-0.5 font-mono text-[11px] text-faint">{project.period}</p>
-                  <p className="mt-1.5 text-sm text-muted">{project.description[locale]}</p>
-                  <div className="mt-auto flex flex-wrap gap-3 pt-3 text-xs">
-                    {project.link && (
-                      <a
-                        href={project.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-muted hover:text-ink"
-                      >
-                        {strings.experience.visit}
-                        <FiArrowUpRight aria-hidden />
-                      </a>
-                    )}
-                    {repos.map((repo) => (
-                      <a
-                        key={repo}
-                        href={repo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-muted hover:text-ink"
-                      >
-                        <FiGithub aria-hidden />
-                        {repo.split('/').slice(-1)[0]}
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              </div>
+                      <span className="sr-only">{t.open}</span>
+                    </span>
+                  </button>
+                ) : (
+                  <a
+                    href={entry.project.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={cardClass}
+                  >
+                    <Cover src={entry.project.image} dim={entry.project.archived} />
+                    <span className="flex flex-1 flex-col p-3">
+                      <span className="flex items-center justify-between gap-2">
+                        <h3 className="font-medium leading-snug">{project.name}</h3>
+                        <FiArrowUpRight
+                          aria-hidden
+                          className="size-3.5 shrink-0 text-faint transition group-hover:text-accent"
+                        />
+                      </span>
+                      <span className="mt-1 line-clamp-2 text-[13px] leading-snug text-muted">
+                        {entry.project.description[locale]}
+                      </span>
+                      <span className="mt-auto flex items-center gap-2 pt-2 font-mono text-[10px] text-faint">
+                        {entry.project.period}
+                        {entry.project.stars && (
+                          <span className="inline-flex items-center gap-1 text-[#e3b341]">
+                            <FiStar aria-hidden className="size-3 fill-current" />
+                            {t.stars(entry.project.stars)}
+                          </span>
+                        )}
+                        {entry.project.archived && <span>· {t.archived}</span>}
+                      </span>
+                    </span>
+                  </a>
+                )}
+              </li>
             );
           })}
-        </SwipeRow>
+        </ul>
       </div>
+      {open && <ProjectModal project={open} onClose={close} />}
     </section>
   );
 }
